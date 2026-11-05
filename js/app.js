@@ -15,6 +15,7 @@ window.addEventListener("DOMContentLoaded", start);
 function start() {
     renderEquipmentList();
     renderActiveLoans();
+
 }
 
 /**
@@ -31,7 +32,17 @@ async function renderEquipmentList() {
         <h3>${item.name}</h3>
         <span class="badge">${item.category}</span>
         <p>Status: <strong>${item.status}</strong></p>
-    </li>`).join('');
+        ${item.status === 'available' ? '<button class="burrowBtn">Burrow</button>' : ''}
+        
+        
+    `,).join('');
+    const burrowBtns = document.querySelectorAll('.burrowBtn');
+
+    burrowBtns.forEach(button => {
+        button.addEventListener("click", () => {
+            
+        });
+    });
 }
 
 /**
@@ -59,3 +70,4 @@ async function renderActiveLoans() {
     `;
     }).join('');
 }
+

@@ -43,7 +43,8 @@ const initialEquipment = [
     { id: 'EQ-101', name: 'Canon EOS R6', category: 'Cameras', status: 'available' },
     { id: 'EQ-102', name: 'Sony FX3', category: 'Cameras', status: 'loaned' },
     { id: 'EQ-103', name: 'Manfrotto Tripod', category: 'Accessories', status: 'available' },
-    { id: 'EQ-104', name: 'MacBook Pro 16"', category: 'Laptops', status: 'available' }
+    { id: 'EQ-104', name: 'MacBook Pro 16"', category: 'Laptops', status: 'available' },
+    { id: 'EQ-105', name: 'Acer Nitro GTX1640', category: 'Laptops', status: 'unavailable' }
 ];
 
 /**
