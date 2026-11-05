@@ -86,7 +86,7 @@
 }
 
 /* Buttons & Inputs (For GT-101) */
-.burrow-btn {
+.borrow-btn {
     display: inline-block;
     padding: 8px 16px;
     font-size: 0.875rem;
@@ -99,7 +99,7 @@
     transition: background-color 0.2s ease;
 }
 
-.burrow-btn:hover {
+.borrow-btn:hover {
     background-color: var(--primary-hover);
 }
 
@@ -110,7 +110,7 @@
 .btn-secondary:hover {
     background-color: #4a5568;
 }
-#burrow-popup-form{
+#borrow-popup-form{
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -121,10 +121,27 @@
     
     
 }
-#burrow-popup-form input, button{
+#borrow-popup-form input, button{
     width:150px;
 }
-#burrow-popup-form button{
+#borrow-popup-form button{
 margin-top: 10px;
 
+}
+/*popup modal*/
+#modal-form{
+    display: none;
+    
+}
+#modal-form-active{
+    background-color: rgba(0,0,0,0.3);
+    height: 100vh;
+    width: 100vh;
+    position:fixed;
+    top:0;
+    left:0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
 }

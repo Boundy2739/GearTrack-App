@@ -15,6 +15,9 @@ window.addEventListener("DOMContentLoaded", start);
 function start() {
     renderEquipmentList();
     renderActiveLoans();
+    
+    
+    
 
 }
 
@@ -32,16 +35,14 @@ async function renderEquipmentList() {
         <h3>${item.name}</h3>
         <span class="badge">${item.category}</span>
         <p>Status: <strong>${item.status}</strong></p>
-        ${item.status === 'available' ? '<button class="burrow-btn">Checkout</button>' : ''}
+        ${item.status === 'available' ? '<button class="borrow-btn">Checkout</button>' : ''}
         
         
     `,).join('');
-    const burrowBtns = document.querySelectorAll('.burrow-btn');
+    const borrowBtns = document.querySelectorAll('.borrow-btn');
 
-    burrowBtns.forEach(button => {
-        button.addEventListener("click", () => {
-            alert("test test test")
-        });
+    borrowBtns.forEach(button => {
+        button.addEventListener("click", openBorrowForm);
     });
 }
 
@@ -71,6 +72,14 @@ async function renderActiveLoans() {
     }).join('');
 }
 
-function openBurrowForm(){
-
+function openBorrowForm(){
+    const modalForm = document.getElementById('modal-form')
+    modalForm.id = 'modal-form-active';
+    const closeFormBtn = document.getElementById('close-popup');
+    closeFormBtn.addEventListener("click", () =>{
+        closeBorrowForm(modalForm);
+    })
+}
+function closeBorrowForm(form){
+    form.id = 'modal-form';
 }
