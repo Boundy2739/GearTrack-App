@@ -15,9 +15,9 @@ window.addEventListener("DOMContentLoaded", start);
 function start() {
     renderEquipmentList();
     renderActiveLoans();
-    
-    
-    
+
+
+
 
 }
 
@@ -59,7 +59,7 @@ async function renderActiveLoans() {
         container.innerHTML = '<p>No active loans.</p>';
         return;
     }
-
+    console.log(loans);
     container.innerHTML = loans.map(loan => {
         const item = equipment.find(e => e.id === loan.equipmentId);
         return `
@@ -72,14 +72,31 @@ async function renderActiveLoans() {
     }).join('');
 }
 
-function openBorrowForm(){
+function openBorrowForm() {
     const modalForm = document.getElementById('modal-form')
     modalForm.id = 'modal-form-active';
     const closeFormBtn = document.getElementById('close-popup');
-    closeFormBtn.addEventListener("click", () =>{
+    const submitLoanBtn = document.getElementById('submit-loan-request');
+    closeFormBtn.addEventListener("click", () => {
+        closeBorrowForm(modalForm);
+    })
+    submitLoanBtn.addEventListener("click", () => {
+        const formData = 
+        {
+            
+            borrowerName: document.getElementById('fname').value + document.getElementById('lname').value,
+            borrowerEmail: document.getElementById('email-input').value,
+            dueDate: '2026-08-15',
+            status: document.getElementById('date-input').value
+        }
+        /*document.getElementById('fname').value,
+        document.getElementById('lname').value,
+        document.getElementById('email-input').value,
+        document.getElementById('date-input').value];*/
+        dataService.saveLoan(formData);
         closeBorrowForm(modalForm);
     })
 }
-function closeBorrowForm(form){
+function closeBorrowForm(form) {
     form.id = 'modal-form';
 }
