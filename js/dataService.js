@@ -108,6 +108,7 @@ export const dataService = {
             status: 'active',
             ...loanData
         };
+        console.log(newLoan)
         loans.push(newLoan);
         localStorage.setItem(STORAGE_KEYS.LOANS, JSON.stringify(loans));
 

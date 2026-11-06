@@ -35,14 +35,15 @@ async function renderEquipmentList() {
         <h3>${item.name}</h3>
         <span class="badge">${item.category}</span>
         <p>Status: <strong>${item.status}</strong></p>
-        ${item.status === 'available' ? '<button class="borrow-btn">Checkout</button>' : ''}
+        ${item.status === 'available' ? `<button class="borrow-btn" id="${item.id}">Checkout</button>'` : ''}
         
         
     `,).join('');
     const borrowBtns = document.querySelectorAll('.borrow-btn');
 
     borrowBtns.forEach(button => {
-        button.addEventListener("click", openBorrowForm);
+        console.log(button.id)
+        button.addEventListener("click", ()=>{openBorrowForm(button.id)});
     });
 }
 
@@ -72,8 +73,8 @@ async function renderActiveLoans() {
     }).join('');
 }
 
-function openBorrowForm() {
-    const modalForm = document.getElementById('modal-form')
+function openBorrowForm(itemId) {
+    const modalForm = document.getElementById('modal-form');
     modalForm.id = 'modal-form-active';
     const closeFormBtn = document.getElementById('close-popup');
     const submitLoanBtn = document.getElementById('submit-loan-request');
@@ -81,22 +82,27 @@ function openBorrowForm() {
         closeBorrowForm(modalForm);
     })
     submitLoanBtn.addEventListener("click", () => {
-        const formData = 
-        {
-            
-            borrowerName: document.getElementById('fname').value + document.getElementById('lname').value,
-            borrowerEmail: document.getElementById('email-input').value,
-            dueDate: '2026-08-15',
-            status: document.getElementById('date-input').value
-        }
+        
         /*document.getElementById('fname').value,
         document.getElementById('lname').value,
         document.getElementById('email-input').value,
         document.getElementById('date-input').value];*/
-        dataService.saveLoan(formData);
+        dataService.saveLoan(getLoanFormData(itemId));
         closeBorrowForm(modalForm);
+        renderActiveLoans();
     })
 }
 function closeBorrowForm(form) {
     form.id = 'modal-form';
+}
+function getLoanFormData(itemId){
+    const formData = 
+    {
+        equipmentId: itemId,
+        borrowerName: document.getElementById('fname').value + document.getElementById('lname').value,
+        borrowerEmail: document.getElementById('email-input').value,
+        dueDate: '2026-08-15',
+        status: document.getElementById('date-input').value
+    }
+    return formData
 }
