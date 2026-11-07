@@ -14,6 +14,7 @@ window.addEventListener("DOMContentLoaded", start);
 
 function start() {
     const selectedFilter = document.getElementById("equipment-filter");
+    dropDownMenu();
     renderEquipmentList(selectedFilter.value);
     renderActiveLoans();
     selectedFilter.addEventListener("change", () =>{
@@ -43,6 +44,7 @@ async function renderEquipmentList(selectedFilter) {
     else{
         filteredItems = items
     }
+    
 
     container.innerHTML = filteredItems.map(item => `
     <li class="equipment-card status-${item.status}">
@@ -118,6 +120,12 @@ function getLoanFormData(itemId){
     return formData
 }
 
-function dropDownMenu(value){
-    console.log(value);
+async function dropDownMenu(){
+    const items = await dataService.getEquipment();
+    let categories = new Set();
+    items.forEach(item => categories.add(item.category))
+    categories = Array.from(categories);
+    console.log(categories);
+    const dropDownList = document.getElementById("equipment-filter");
+    dropDownList.innerHTML += categories.map(category => `<option value="${category}">${category}</option>`).join('');
 }
