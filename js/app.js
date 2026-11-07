@@ -16,7 +16,9 @@ function start() {
     const selectedFilter = document.getElementById("equipment-filter");
     renderEquipmentList(selectedFilter.value);
     renderActiveLoans();
-    
+    selectedFilter.addEventListener("change", () =>{
+        renderEquipmentList(selectedFilter.value);
+    })
     
 
 
@@ -33,8 +35,14 @@ function start() {
 async function renderEquipmentList(selectedFilter) {
     const container = document.getElementById('equipment-list');
     const items = await dataService.getEquipment();
-    const filteredItems = items.filter(item => item.category == selectedFilter );
-    console.log(filteredItems);
+    let filteredItems = [];
+    console.log(items);
+    if(selectedFilter){
+        filteredItems = items.filter(item => item.category == selectedFilter);
+    }
+    else{
+        filteredItems = items
+    }
 
     container.innerHTML = filteredItems.map(item => `
     <li class="equipment-card status-${item.status}">
