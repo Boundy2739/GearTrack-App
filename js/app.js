@@ -15,6 +15,8 @@ window.addEventListener("DOMContentLoaded", start);
 function start() {
     renderEquipmentList();
     renderActiveLoans();
+    
+
 
 
 
@@ -42,7 +44,6 @@ async function renderEquipmentList() {
     const borrowBtns = document.querySelectorAll('.borrow-btn');
 
     borrowBtns.forEach(button => {
-        console.log(button.id)
         button.addEventListener("click", ()=>{openBorrowForm(button.id)});
     });
 }
@@ -60,7 +61,6 @@ async function renderActiveLoans() {
         container.innerHTML = '<p>No active loans.</p>';
         return;
     }
-    console.log(loans);
     container.innerHTML = loans.map(loan => {
         const item = equipment.find(e => e.id === loan.equipmentId);
         return `
@@ -81,15 +81,14 @@ function openBorrowForm(itemId) {
     closeFormBtn.addEventListener("click", () => {
         closeBorrowForm(modalForm);
     })
-    submitLoanBtn.addEventListener("click", () => {
-        
-        /*document.getElementById('fname').value,
-        document.getElementById('lname').value,
-        document.getElementById('email-input').value,
-        document.getElementById('date-input').value];*/
-        dataService.saveLoan(getLoanFormData(itemId));
+    submitLoanBtn.addEventListener("click", async () => {
+        await dataService.saveLoan(getLoanFormData(itemId));
+        console.log("something");
         closeBorrowForm(modalForm);
         renderActiveLoans();
+        renderEquipmentList();
+        
+        
     })
 }
 function closeBorrowForm(form) {
@@ -105,4 +104,8 @@ function getLoanFormData(itemId){
         status: document.getElementById('date-input').value
     }
     return formData
+}
+
+function dropDownMenu(value){
+    console.log(value);
 }
