@@ -13,8 +13,10 @@ window.addEventListener("DOMContentLoaded", start);
  */
 
 function start() {
-    renderEquipmentList();
+    const selectedFilter = document.getElementById("equipment-filter");
+    renderEquipmentList(selectedFilter.value);
     renderActiveLoans();
+    
     
 
 
@@ -28,11 +30,13 @@ function start() {
  * This loads all equipment items from localStorage via dataService,
  * then creates HTML cards for each item.
  */
-async function renderEquipmentList() {
+async function renderEquipmentList(selectedFilter) {
     const container = document.getElementById('equipment-list');
     const items = await dataService.getEquipment();
+    const filteredItems = items.filter(item => item.category == selectedFilter );
+    console.log(filteredItems);
 
-    container.innerHTML = items.map(item => `
+    container.innerHTML = filteredItems.map(item => `
     <li class="equipment-card status-${item.status}">
         <h3>${item.name}</h3>
         <span class="badge">${item.category}</span>
