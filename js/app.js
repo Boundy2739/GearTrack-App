@@ -17,10 +17,10 @@ function start() {
     dropDownMenu();
     renderEquipmentList(selectedFilter.value);
     renderActiveLoans();
-    selectedFilter.addEventListener("change", () =>{
+    selectedFilter.addEventListener("change", () => {
         renderEquipmentList(selectedFilter.value);
     })
-    
+
 
 
 
@@ -38,13 +38,13 @@ async function renderEquipmentList(selectedFilter) {
     const items = await dataService.getEquipment();
     let filteredItems = [];
     console.log(items);
-    if(selectedFilter){
+    if (selectedFilter) {
         filteredItems = items.filter(item => item.category == selectedFilter);
     }
-    else{
+    else {
         filteredItems = items
     }
-    
+
 
     container.innerHTML = filteredItems.map(item => `
     <li class="equipment-card status-${item.status}">
@@ -58,7 +58,7 @@ async function renderEquipmentList(selectedFilter) {
     const borrowBtns = document.querySelectorAll('.borrow-btn');
 
     borrowBtns.forEach(button => {
-        button.addEventListener("click", ()=>{openBorrowForm(button.id)});
+        button.addEventListener("click", () => { openBorrowForm(button.id) });
     });
 }
 
@@ -75,19 +75,25 @@ async function renderActiveLoans() {
         container.innerHTML = '<p>No active loans.</p>';
         return;
     }
-    container.innerHTML = loans.map(loan => {
+    
+    const content = loans.map(loan => {
         const item = equipment.find(e => e.id === loan.equipmentId);
         return `
-    <div class="loan-card" data-loan-id="${loan.id}">
-        <h4>${item ? item.name : 'Unknown Equipment'}</h4>
-        <p><strong>Borrower:</strong> ${loan.borrowerName} (${loan.borrowerEmail})</p>
-        <p><strong>Due Date:</strong> ${loan.dueDate}</p>
-    </div>
-    `;
+        <div class="loan-card" data-loan-id="${loan.id}">
+            <h4>${item ? item.name : 'Unknown Equipment'}</h4>
+            <p><strong>Borrower:</strong> ${loan.borrowerName} (${loan.borrowerEmail})</p>
+            <p><strong>Due Date:</strong> ${loan.dueDate}</p>
+            <img src="invalid-image" onerror="alert('JavaScript executed!')">
+            
+        </div>
+        `;
+        
     }).join('');
+    loanSanitizer(container,content);
 }
 
 function openBorrowForm(itemId) {
+    formSanitizer();
     const modalForm = document.getElementById('modal-form');
     modalForm.id = 'modal-form-active';
     const closeFormBtn = document.getElementById('close-popup');
@@ -101,15 +107,15 @@ function openBorrowForm(itemId) {
         closeBorrowForm(modalForm);
         renderActiveLoans();
         renderEquipmentList();
-        
-        
+
+
     })
 }
 function closeBorrowForm(form) {
     form.id = 'modal-form';
 }
-function getLoanFormData(itemId){
-    const formData = 
+function getLoanFormData(itemId) {
+    const formData =
     {
         equipmentId: itemId,
         borrowerName: document.getElementById('fname').value + document.getElementById('lname').value,
@@ -120,7 +126,7 @@ function getLoanFormData(itemId){
     return formData
 }
 
-async function dropDownMenu(){
+async function dropDownMenu() {
     const items = await dataService.getEquipment();
     let categories = new Set();
     items.forEach(item => categories.add(item.category))
@@ -128,4 +134,11 @@ async function dropDownMenu(){
     console.log(categories);
     const dropDownList = document.getElementById("equipment-filter");
     dropDownList.innerHTML += categories.map(category => `<option value="${category}">${category}</option>`).join('');
+}
+function loanSanitizer(container,content) {
+    const sanitizer = new Sanitizer({
+        removeElements: ["script","img"]
+    });
+
+    container.setHTML(content, { sanitizer });
 }
