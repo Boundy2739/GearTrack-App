@@ -37,7 +37,7 @@ async function renderEquipmentList(selectedFilter) {
     const container = document.getElementById('equipment-list');
     const items = await dataService.getEquipment();
     let filteredItems = [];
-    console.log(items);
+
     if (selectedFilter) {
         filteredItems = items.filter(item => item.category == selectedFilter);
     }
@@ -103,20 +103,25 @@ function openBorrowForm(itemId) {
     modalForm.id = 'modal-form-active';
     const closeFormBtn = document.getElementById('close-popup');
     const submitLoanBtn = document.getElementById('submit-loan-request');
+    const submitForm = async () => {
+        submitLoanForm(itemId);
+        submitLoanBtn.removeEventListener("click", submitForm);
+    }
     closeFormBtn.addEventListener("click", () => {
         closeBorrowForm(modalForm);
     })
-    submitLoanBtn.addEventListener("click", async () => {
-        await dataService.saveLoan(getLoanFormData(itemId));
-        console.log("something");
-        closeBorrowForm(modalForm);
-        renderActiveLoans();
-        renderEquipmentList();
+    submitLoanBtn.addEventListener("click", submitForm)
+    
 
-
-    })
+}
+async function submitLoanForm(itemId) {
+    await dataService.saveLoan(getLoanFormData(itemId));
+    closeBorrowForm(document.getElementById('modal-form-active'));
+    renderActiveLoans();
+    renderEquipmentList();
 }
 function closeBorrowForm(form) {
+    document.getElementById("borrow-popup-form").reset()
     form.id = 'modal-form';
 }
 function getLoanFormData(itemId) {
@@ -136,7 +141,7 @@ async function dropDownMenu() {
     let categories = new Set();
     items.forEach(item => categories.add(item.category))
     categories = Array.from(categories);
-    console.log(categories);
+
     const dropDownList = document.getElementById("equipment-filter");
     dropDownList.innerHTML += categories.map(category => `<option value="${category}">${category}</option>`).join('');
 }
