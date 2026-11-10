@@ -83,8 +83,6 @@ async function renderActiveLoans() {
             <h4>${item ? item.name : 'Unknown Equipment'}</h4>
             <p><strong>Borrower:</strong> ${loan.borrowerName} (${loan.borrowerEmail})</p>
             <p><strong>Due Date:</strong> ${loan.dueDate}</p>
-            <img src="invalid-image" onerror="alert('JavaScript executed!')">
-            
         </div>
         `;
         
@@ -93,7 +91,7 @@ async function renderActiveLoans() {
 }
 
 function openBorrowForm(itemId) {
-    formSanitizer();
+    
     const modalForm = document.getElementById('modal-form');
     modalForm.id = 'modal-form-active';
     const closeFormBtn = document.getElementById('close-popup');
@@ -115,12 +113,17 @@ function closeBorrowForm(form) {
     form.id = 'modal-form';
 }
 function getLoanFormData(itemId) {
+    const fname = document.getElementById('fname').value;
+    if (!fname){
+        throw new Error("Pleasde complete all fields");
+    }
+
     const formData =
     {
         equipmentId: itemId,
         borrowerName: document.getElementById('fname').value + document.getElementById('lname').value,
         borrowerEmail: document.getElementById('email-input').value,
-        dueDate: '2026-08-15',
+        dueDate: document.getElementById('date-input').value,
         status: document.getElementById('date-input').value
     }
     return formData
@@ -141,4 +144,5 @@ function loanSanitizer(container,content) {
     });
 
     container.setHTML(content, { sanitizer });
+    
 }
