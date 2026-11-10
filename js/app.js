@@ -75,7 +75,7 @@ async function renderActiveLoans() {
         container.innerHTML = '<p>No active loans.</p>';
         return;
     }
-    
+
     const content = loans.map(loan => {
         const item = equipment.find(e => e.id === loan.equipmentId);
         return `
@@ -86,11 +86,11 @@ async function renderActiveLoans() {
             <button class="return-btn" id="${loan.id}">Return</button>
         </div>
         `;
-        
+
     }).join('');
-    loanSanitizer(container,content);
+    loanSanitizer(container, content);
     const returnBtns = document.querySelectorAll(".return-btn");
-    returnBtns.forEach(button=>{
+    returnBtns.forEach(button => {
         button.addEventListener("click", () => {
             returnItem(button.id);
         })
@@ -98,7 +98,7 @@ async function renderActiveLoans() {
 }
 
 function openBorrowForm(itemId) {
-    
+
     const modalForm = document.getElementById('modal-form');
     modalForm.id = 'modal-form-active';
     const closeFormBtn = document.getElementById('close-popup');
@@ -140,14 +140,14 @@ async function dropDownMenu() {
     const dropDownList = document.getElementById("equipment-filter");
     dropDownList.innerHTML += categories.map(category => `<option value="${category}">${category}</option>`).join('');
 }
-function loanSanitizer(container,content) {
+function loanSanitizer(container, content) {
     const sanitizer = new Sanitizer({
-        removeElements: ["script","img"]
+        removeElements: ["script", "img"]
     });
 
     container.setHTML(content, { sanitizer });
-    
-}
-function returnItem(itemId){
 
+}
+async function returnItem(loanId) {
+    await dataService.deleteLoan(loanId);
 }

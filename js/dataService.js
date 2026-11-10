@@ -108,7 +108,6 @@ export const dataService = {
             status: 'active',
             ...loanData
         };
-        console.log(newLoan)
         loans.push(newLoan);
         localStorage.setItem(STORAGE_KEYS.LOANS, JSON.stringify(loans));
 
@@ -122,7 +121,13 @@ export const dataService = {
         return newLoan;
     },
 
-    async deleteLoan(){
-
+    async deleteLoan(loanId){
+        let loans = await this.getLoans();
+        const equipment = await this.getEquipment();
+        const newLoans = loans.filter(loan => loan.id !== loanId)
+        loans = newLoans;
+        console.log(newLoans)
+        console.log(loanId)
+        localStorage.setItem(STORAGE_KEYS.LOANS, JSON.stringify(loans));
     } 
 };
