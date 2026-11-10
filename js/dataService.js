@@ -120,5 +120,9 @@ export const dataService = {
         }
 
         return newLoan;
-    }
+    },
+
+    async deleteLoan(){
+
+    } 
 };

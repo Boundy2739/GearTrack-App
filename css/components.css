@@ -110,6 +110,20 @@
 .btn-secondary:hover {
     background-color: #4a5568;
 }
+.return-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #e40000;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+/* Loan request form
+*/
 #borrow-popup-form{
     display: flex;
     flex-direction: column;

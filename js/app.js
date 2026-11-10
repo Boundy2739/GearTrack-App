@@ -79,15 +79,22 @@ async function renderActiveLoans() {
     const content = loans.map(loan => {
         const item = equipment.find(e => e.id === loan.equipmentId);
         return `
-        <div class="loan-card" data-loan-id="${loan.id}">
+        <div class="loan-card" >
             <h4>${item ? item.name : 'Unknown Equipment'}</h4>
             <p><strong>Borrower:</strong> ${loan.borrowerName} (${loan.borrowerEmail})</p>
             <p><strong>Due Date:</strong> ${loan.dueDate}</p>
+            <button class="return-btn" id="${loan.id}">Return</button>
         </div>
         `;
         
     }).join('');
     loanSanitizer(container,content);
+    const returnBtns = document.querySelectorAll(".return-btn");
+    returnBtns.forEach(button=>{
+        button.addEventListener("click", () => {
+            returnItem(button.id);
+        })
+    })
 }
 
 function openBorrowForm(itemId) {
@@ -113,11 +120,6 @@ function closeBorrowForm(form) {
     form.id = 'modal-form';
 }
 function getLoanFormData(itemId) {
-    const fname = document.getElementById('fname').value;
-    if (!fname){
-        throw new Error("Pleasde complete all fields");
-    }
-
     const formData =
     {
         equipmentId: itemId,
@@ -145,4 +147,7 @@ function loanSanitizer(container,content) {
 
     container.setHTML(content, { sanitizer });
     
+}
+function returnItem(itemId){
+
 }
