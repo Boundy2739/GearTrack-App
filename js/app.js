@@ -126,7 +126,7 @@ function getLoanFormData(itemId) {
         borrowerName: document.getElementById('fname').value + document.getElementById('lname').value,
         borrowerEmail: document.getElementById('email-input').value,
         dueDate: document.getElementById('date-input').value,
-        status: document.getElementById('date-input').value
+
     }
     return formData
 }
@@ -150,4 +150,6 @@ function loanSanitizer(container, content) {
 }
 async function returnItem(loanId) {
     await dataService.deleteLoan(loanId);
+    renderActiveLoans();
+    renderEquipmentList();
 }

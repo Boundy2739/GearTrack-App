@@ -123,11 +123,21 @@ export const dataService = {
 
     async deleteLoan(loanId){
         let loans = await this.getLoans();
+        console.log(loans)
         const equipment = await this.getEquipment();
         const newLoans = loans.filter(loan => loan.id !== loanId)
+        const loanToRemove = loans.find(loan => loan.id === loanId);
         loans = newLoans;
-        console.log(newLoans)
-        console.log(loanId)
         localStorage.setItem(STORAGE_KEYS.LOANS, JSON.stringify(loans));
+        
+        console.log(loanToRemove)
+        console.log(loanToRemove.equipmentId)
+        const item = equipment.find(e => e.id === loanToRemove.equipmentId);
+        console.log(item)
+        if (item) {
+            console.log(item)
+            item.status = 'available';
+            localStorage.setItem(STORAGE_KEYS.EQUIPMENT, JSON.stringify(equipment));
+        }
     } 
 };
