@@ -53,6 +53,8 @@ body {
     max-width: 1200px;
     margin: 0 auto;
     display: grid;
+    grid-template-areas: "metrics metrics"
+                         "equipments loans";
     grid-template-columns: 1fr;
     gap: 24px;
 }
@@ -63,12 +65,30 @@ body {
     }
 }
 
-.panel {
+.analytics-panel {
     background-color: var(--card-bg);
     border-radius: var(--radius);
     padding: 20px;
     box-shadow: var(--shadow-sm);
     border: 1px solid var(--border-color);
+    grid-area: metrics;
+}
+.equipment-panel {
+    background-color: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    grid-area: equipments;
+}
+
+.loan-panel {
+    background-color: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    grid-area: loans;
 }
 
 .panel h2 {
