@@ -14,19 +14,20 @@ window.addEventListener("DOMContentLoaded", start);
 
 function start() {
     const searchedItem = document.getElementById("search-bar");
-    const selectedFilter = document.getElementById("equipment-filter"); 
+    const selectedFilter = document.getElementById("equipment-filter");
     dropDownMenu();
     /*renderEquipmentList(searchedItem.value,selectedFilter.value);*/
     renderActiveLoans();
-    const updateList = debounce(renderEquipmentList,500);
-    updateList(searchedItem.value.toLocaleLowerCase(),selectedFilter.value)
+    const updateList = debounce(renderEquipmentList, 500);
+    updateList(searchedItem.value.toLocaleLowerCase(), selectedFilter.value)
     selectedFilter.addEventListener("change", () => {
-        updateList(searchedItem.value.toLocaleLowerCase(),selectedFilter.value);
-        
+        updateList(searchedItem.value.toLocaleLowerCase(), selectedFilter.value);
+
     })
 
-    searchedItem.addEventListener("input",() => {
-        updateList(searchedItem.value.toLocaleLowerCase(),selectedFilter.value);})
+    searchedItem.addEventListener("input", () => {
+        updateList(searchedItem.value.toLocaleLowerCase(), selectedFilter.value);
+    })
 
 
 
@@ -38,7 +39,7 @@ function start() {
  * This loads all equipment items from localStorage via dataService,
  * then creates HTML cards for each item.
  */
-async function renderEquipmentList(itemName,selectedFilter) {
+async function renderEquipmentList(itemName, selectedFilter) {
     console.log(arguments)
     console.log(...arguments)
     const container = document.getElementById('equipment-list');
@@ -47,28 +48,32 @@ async function renderEquipmentList(itemName,selectedFilter) {
 
     if (selectedFilter) {
         filteredItems = items.filter(item => item.category == selectedFilter && item.name.toLocaleLowerCase().includes(itemName));
-        console.log(filteredItems)
+
     }
     else {
         filteredItems = items.filter(item => item.name.toLocaleLowerCase().includes(itemName));
-        console.log(filteredItems)
+
     }
 
-
-    container.innerHTML = filteredItems.map(item => `
+    if (filteredItems.length == 0) {
+        container.innerHTML = `<p class="no-items">Couldn't find any results for <strong>"${itemName}"</strong></p>`;
+    }
+    else {
+        container.innerHTML = filteredItems.map(item => `
     <li class="equipment-card status-${item.status}">
         <h3>${item.name}</h3>
         <span class="badge">${item.category}</span>
         <p>Status: <strong>${item.status}</strong></p>
-        ${item.status === 'available' ? `<button class="borrow-btn" id="${item.id}">Checkout</button>'` : ''}
+        ${item.status === 'available' ? `<button class="borrow-btn" id="${item.id}">Checkout</button>` : ''}
         
         
-    `,).join('');
-    const borrowBtns = document.querySelectorAll('.borrow-btn');
+    </li>`,).join('');
+        const borrowBtns = document.querySelectorAll('.borrow-btn');
 
-    borrowBtns.forEach(button => {
-        button.addEventListener("click", () => { openBorrowForm(button.id) });
-    });
+        borrowBtns.forEach(button => {
+            button.addEventListener("click", () => { openBorrowForm(button.id) });
+        });
+    }
 }
 
 /**
@@ -120,7 +125,7 @@ function openBorrowForm(itemId) {
         closeBorrowForm(modalForm);
     })
     submitLoanBtn.addEventListener("click", submitForm)
-    
+
 
 }
 async function submitLoanForm(itemId) {
@@ -168,10 +173,10 @@ async function returnItem(loanId) {
     renderEquipmentList();
 }
 
-function findItems(){
+function findItems() {
 
 }
-function debounce(func,delay){
+function debounce(func, delay) {
 
     let timeout;
     return function (...args) {
