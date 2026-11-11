@@ -13,15 +13,18 @@ window.addEventListener("DOMContentLoaded", start);
  */
 
 function start() {
+    const searchedItem = document.getElementById("search-bar");
     const selectedFilter = document.getElementById("equipment-filter");
     dropDownMenu();
-    renderEquipmentList(selectedFilter.value);
+    renderEquipmentList(searchedItem.value,selectedFilter.value);
     renderActiveLoans();
     selectedFilter.addEventListener("change", () => {
         renderEquipmentList(selectedFilter.value);
+        
     })
 
-
+    searchedItem.addEventListener("input",() => {
+        console.log(searchedItem.value)})
 
 
 
@@ -33,7 +36,7 @@ function start() {
  * This loads all equipment items from localStorage via dataService,
  * then creates HTML cards for each item.
  */
-async function renderEquipmentList(selectedFilter) {
+async function renderEquipmentList(itemName,selectedFilter) {
     const container = document.getElementById('equipment-list');
     const items = await dataService.getEquipment();
     let filteredItems = [];
@@ -157,4 +160,8 @@ async function returnItem(loanId) {
     await dataService.deleteLoan(loanId);
     renderActiveLoans();
     renderEquipmentList();
+}
+
+function findItems(){
+
 }
