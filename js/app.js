@@ -16,15 +16,17 @@ function start() {
     const searchedItem = document.getElementById("search-bar");
     const selectedFilter = document.getElementById("equipment-filter"); 
     dropDownMenu();
-    renderEquipmentList(searchedItem.value,selectedFilter.value);
+    /*renderEquipmentList(searchedItem.value,selectedFilter.value);*/
     renderActiveLoans();
+    const updateList = debounce(renderEquipmentList,500);
+    updateList(searchedItem.value.toLocaleLowerCase(),selectedFilter.value)
     selectedFilter.addEventListener("change", () => {
-        renderEquipmentList(searchedItem.value.toLocaleLowerCase(),selectedFilter.value);
+        updateList(searchedItem.value.toLocaleLowerCase(),selectedFilter.value);
         
     })
 
     searchedItem.addEventListener("input",() => {
-        renderEquipmentList(searchedItem.value.toLocaleLowerCase(),selectedFilter.value);})
+        updateList(searchedItem.value.toLocaleLowerCase(),selectedFilter.value);})
 
 
 
@@ -37,6 +39,8 @@ function start() {
  * then creates HTML cards for each item.
  */
 async function renderEquipmentList(itemName,selectedFilter) {
+    console.log(arguments)
+    console.log(...arguments)
     const container = document.getElementById('equipment-list');
     const items = await dataService.getEquipment();
     let filteredItems = [];
@@ -166,4 +170,14 @@ async function returnItem(loanId) {
 
 function findItems(){
 
+}
+function debounce(func,delay){
+
+    let timeout;
+    return function (...args) {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => {
+            func.apply(this, args);
+        }, delay);
+    };
 }
