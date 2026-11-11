@@ -14,17 +14,17 @@ window.addEventListener("DOMContentLoaded", start);
 
 function start() {
     const searchedItem = document.getElementById("search-bar");
-    const selectedFilter = document.getElementById("equipment-filter");
+    const selectedFilter = document.getElementById("equipment-filter"); 
     dropDownMenu();
     renderEquipmentList(searchedItem.value,selectedFilter.value);
     renderActiveLoans();
     selectedFilter.addEventListener("change", () => {
-        renderEquipmentList(selectedFilter.value);
+        renderEquipmentList(searchedItem.value.toLocaleLowerCase(),selectedFilter.value);
         
     })
 
     searchedItem.addEventListener("input",() => {
-        console.log(searchedItem.value)})
+        renderEquipmentList(searchedItem.value.toLocaleLowerCase(),selectedFilter.value);})
 
 
 
@@ -42,10 +42,12 @@ async function renderEquipmentList(itemName,selectedFilter) {
     let filteredItems = [];
 
     if (selectedFilter) {
-        filteredItems = items.filter(item => item.category == selectedFilter);
+        filteredItems = items.filter(item => item.category == selectedFilter && item.name.toLocaleLowerCase().includes(itemName));
+        console.log(filteredItems)
     }
     else {
-        filteredItems = items
+        filteredItems = items.filter(item => item.name.toLocaleLowerCase().includes(itemName));
+        console.log(filteredItems)
     }
 
 
