@@ -18,6 +18,7 @@ function start() {
     dropDownMenu();
     /*renderEquipmentList(searchedItem.value,selectedFilter.value);*/
     renderActiveLoans();
+    renderMetrics();
     const updateList = debounce(renderEquipmentList, 500);
     updateList(searchedItem.value.toLocaleLowerCase(), selectedFilter.value)
     selectedFilter.addEventListener("change", () => {
@@ -39,6 +40,13 @@ function start() {
  * This loads all equipment items from localStorage via dataService,
  * then creates HTML cards for each item.
  */
+
+async function renderMetrics() {
+    const stats = await dataService.getStats();
+    renderTotalItems(stats.totalItems);
+    renderLoanedItems(stats.loaned);
+
+}
 async function renderEquipmentList(itemName, selectedFilter) {
     console.log(arguments)
     console.log(...arguments)
@@ -173,9 +181,7 @@ async function returnItem(loanId) {
     renderEquipmentList();
 }
 
-function findItems() {
 
-}
 function debounce(func, delay) {
 
     let timeout;
@@ -185,4 +191,23 @@ function debounce(func, delay) {
             func.apply(this, args);
         }, delay);
     };
+}
+
+function renderTotalItems(total) {
+    const container = document.getElementById("total-items");
+    const newP = document.createElement("p");
+    const newText = document.createTextNode(total);
+    newP.appendChild(newText);
+    container.appendChild(newP);
+}
+function renderLoanedItems(loaned) {
+    const container = document.getElementById("loaned-items");
+    const newP = document.createElement("p");
+    const newText = document.createTextNode(loaned);
+    newP.appendChild(newText);
+    container.appendChild(newP);
+
+}
+function renderOverdue(overdue) {
+
 }

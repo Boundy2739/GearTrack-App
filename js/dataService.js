@@ -141,5 +141,17 @@ export const dataService = {
             item.status = 'available';
             localStorage.setItem(STORAGE_KEYS.EQUIPMENT, JSON.stringify(equipment));
         }
-    } 
+    },
+    
+    async getStats(){
+        const items = await this.getEquipment();
+        const loanedItems = items.filter(item => item.status == 'loaned');
+        console.log(loanedItems);
+        const stats = {
+            totalItems: items.length,
+            loaned: loanedItems.length
+        }
+        return stats;
+
+    }
 };

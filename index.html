@@ -18,6 +18,15 @@
     <main class="dashboard">
         <section class="analytics-panel">
             <h2>Metrics</h2>
+            <div id="total-items">
+                <h3>Total items</h3>
+            </div>
+            <div id="loaned-items">
+                <h3>Currently loaned</h3>
+            </div>
+            <div>
+                <h3>Overdue</h3>
+            </div>
         </section>
         <section class="equipment-panel">
             <h2>Available Equipment</h2>
@@ -32,9 +41,8 @@
             <h2>Active Loans</h2>
             <div id="active-loans-list" class="item-list"></div>
         </section>
-        
-        <div id="modal-form">
-            <p>Modal test</p>
+
+        <section id="modal-form">
             <form method="post" id="borrow-popup-form">
                 <label for="fname">Firstname: </label>
                 <input type="text" id="fname" name="fname">
@@ -47,11 +55,11 @@
                 <button type="button" id="close-popup">Close popup</button>
                 <button type="button" id="submit-loan-request">Checkout</button>
             </form>
-        </div>
+        </section>
     </main>
 
     <script type="module" src="js/app.js"></script>
-    
+
 </body>
 
 </html>
