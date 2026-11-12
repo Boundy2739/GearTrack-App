@@ -19,7 +19,7 @@ function start() {
     dropDownMenu();
     /*renderEquipmentList(searchedItem.value,selectedFilter.value);*/
     renderActiveLoans();
-    renderMetrics();
+    renderSummary();
     const updateList = debounce(renderEquipmentList, 500);
     updateList(searchedItem.value.toLocaleLowerCase(), selectedFilter.value)
     selectedFilter.addEventListener("change", () => {
@@ -42,12 +42,19 @@ function start() {
  * then creates HTML cards for each item.
  */
 
-async function renderMetrics() {
+async function renderSummary() {
     const stats = await dataService.getStats();
-    createStatsContent(stats.totalItems,"total-items");
-    createStatsContent(stats.loaned,"loaned-items",loanProgressBar);
+    createStatsContent(stats.totalItems, "total-items","total-items-count");
+    createStatsContent(stats.loaned, "loaned-items", "loan-items-count",() => loanProgressBar(stats.totalItems, stats.loaned));
 
 }
+async function updateMetrics(){
+    const stats = await dataService.getStats();
+    updateStats("total-items-count","loan-items-count",stats.totalItems,stats.loaned,);
+    console.log(true)
+    
+}
+
 async function renderEquipmentList(itemName, selectedFilter) {
     const container = document.getElementById('equipment-list');
     const items = await dataService.getEquipment();
@@ -78,7 +85,10 @@ async function renderEquipmentList(itemName, selectedFilter) {
         const borrowBtns = document.querySelectorAll('.borrow-btn');
 
         borrowBtns.forEach(button => {
-            button.addEventListener("click", () => { openBorrowForm(button.id) });
+            button.addEventListener("click", () => {
+                openBorrowForm(button.id,itemName, selectedFilter)
+
+            });
         });
     }
 }
@@ -118,14 +128,17 @@ async function renderActiveLoans() {
     })
 }
 
-function openBorrowForm(itemId) {
+function openBorrowForm(itemId,nameFilter, categoryFilter) {
 
     const modalForm = document.getElementById('modal-form');
     modalForm.id = 'modal-form-active';
     const closeFormBtn = document.getElementById('close-popup');
     const submitLoanBtn = document.getElementById('submit-loan-request');
     const submitForm = async () => {
-        submitLoanForm(itemId);
+        await submitLoanForm(itemId);
+        renderActiveLoans()
+        renderEquipmentList(nameFilter, categoryFilter);
+        updateMetrics();
         submitLoanBtn.removeEventListener("click", submitForm);
     }
     closeFormBtn.addEventListener("click", () => {
@@ -138,8 +151,6 @@ function openBorrowForm(itemId) {
 async function submitLoanForm(itemId) {
     await dataService.saveLoan(getLoanFormData(itemId));
     closeBorrowForm(document.getElementById('modal-form-active'));
-    renderActiveLoans();
-    renderEquipmentList();
 }
 function closeBorrowForm(form) {
     document.getElementById("borrow-popup-form").reset()
@@ -178,6 +189,7 @@ async function returnItem(loanId) {
     await dataService.deleteLoan(loanId);
     renderActiveLoans();
     renderEquipmentList();
+    updateMetrics();
 }
 
 
@@ -192,19 +204,30 @@ function debounce(func, delay) {
     };
 }
 
-function createStatsContent(stat,elementId,progressFunc) {
+function createStatsContent(stat, elementId, paragraphID,progressFunc) {
     const container = document.getElementById(elementId);
     const newP = document.createElement("p");
+    newP.id = paragraphID;
     const newText = document.createTextNode(stat);
     newP.appendChild(newText);
     container.appendChild(newP);
-    if(progressFunc){
+    if (progressFunc) {
         container.appendChild(progressFunc())
     }
 }
-function loanProgressBar(){
+function updateStats(...args){
+    const progressBar = document.getElementById("loan-progress-bar");
+    document.getElementById(args[0]).innerHTML = args[2];
+    document.getElementById(args[1]).innerHTML= args[3];
+    progressBar.max = args[2];
+    progressBar.value = args[3]
+
+
+}
+function loanProgressBar(totalItems, loanedItems) {
     const progressBar = document.createElement("progress");
-    progressBar.max = 5;
-    progressBar.value = 1;
+    progressBar.id = 'loan-progress-bar';
+    progressBar.max = totalItems;
+    progressBar.value = loanedItems;
     return progressBar
 }
