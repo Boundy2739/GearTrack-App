@@ -21,14 +21,14 @@ function start() {
     renderActiveLoans();
     renderSummary();
     const updateList = debounce(renderEquipmentList, 500);
-    updateList(searchedItem.value.toLocaleLowerCase(), selectedFilter.value)
+    updateList()
     selectedFilter.addEventListener("change", () => {
-        updateList(searchedItem.value.toLocaleLowerCase(), selectedFilter.value);
+        updateList();
 
     })
 
     searchedItem.addEventListener("input", () => {
-        updateList(searchedItem.value.toLocaleLowerCase(), selectedFilter.value);
+        updateList();
     })
 
 
@@ -55,7 +55,9 @@ async function updateMetrics(){
     
 }
 
-async function renderEquipmentList(itemName, selectedFilter) {
+async function renderEquipmentList() {
+    const itemName = document.getElementById("search-bar").value.toLocaleLowerCase() 
+    const selectedFilter = document.getElementById("equipment-filter").value.toLocaleLowerCase()
     const container = document.getElementById('equipment-list');
     const items = await dataService.getEquipment();
     let filteredItems = [];
@@ -86,7 +88,7 @@ async function renderEquipmentList(itemName, selectedFilter) {
 
         borrowBtns.forEach(button => {
             button.addEventListener("click", () => {
-                openBorrowForm(button.id,itemName, selectedFilter)
+                openBorrowForm(button.id,)
 
             });
         });
@@ -128,7 +130,7 @@ async function renderActiveLoans() {
     })
 }
 
-function openBorrowForm(itemId,nameFilter, categoryFilter) {
+function openBorrowForm(itemId) {
 
     const modalForm = document.getElementById('modal-form');
     modalForm.id = 'modal-form-active';
@@ -137,7 +139,7 @@ function openBorrowForm(itemId,nameFilter, categoryFilter) {
     const submitForm = async () => {
         await submitLoanForm(itemId);
         renderActiveLoans()
-        renderEquipmentList(nameFilter, categoryFilter);
+        renderEquipmentList();
         updateMetrics();
         submitLoanBtn.removeEventListener("click", submitForm);
     }
