@@ -13,6 +13,7 @@ window.addEventListener("DOMContentLoaded", start);
  */
 
 function start() {
+    console.log(document.getElementById("total-items").id)
     const searchedItem = document.getElementById("search-bar");
     const selectedFilter = document.getElementById("equipment-filter");
     dropDownMenu();
@@ -43,13 +44,11 @@ function start() {
 
 async function renderMetrics() {
     const stats = await dataService.getStats();
-    renderTotalItems(stats.totalItems);
-    renderLoanedItems(stats.loaned);
+    createStatsContent(stats.totalItems,"total-items");
+    createStatsContent(stats.loaned,"loaned-items",loanProgressBar);
 
 }
 async function renderEquipmentList(itemName, selectedFilter) {
-    console.log(arguments)
-    console.log(...arguments)
     const container = document.getElementById('equipment-list');
     const items = await dataService.getEquipment();
     let filteredItems = [];
@@ -193,21 +192,19 @@ function debounce(func, delay) {
     };
 }
 
-function renderTotalItems(total) {
-    const container = document.getElementById("total-items");
+function createStatsContent(stat,elementId,progressFunc) {
+    const container = document.getElementById(elementId);
     const newP = document.createElement("p");
-    const newText = document.createTextNode(total);
+    const newText = document.createTextNode(stat);
     newP.appendChild(newText);
     container.appendChild(newP);
+    if(progressFunc){
+        container.appendChild(progressFunc())
+    }
 }
-function renderLoanedItems(loaned) {
-    const container = document.getElementById("loaned-items");
-    const newP = document.createElement("p");
-    const newText = document.createTextNode(loaned);
-    newP.appendChild(newText);
-    container.appendChild(newP);
-
-}
-function renderOverdue(overdue) {
-
+function loanProgressBar(){
+    const progressBar = document.createElement("progress");
+    progressBar.max = 5;
+    progressBar.value = 1;
+    return progressBar
 }
