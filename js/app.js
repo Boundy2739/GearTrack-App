@@ -46,6 +46,7 @@ async function renderSummary() {
     const stats = await dataService.getStats();
     createStatsContent(stats.totalItems, "total-items","total-items-count");
     createStatsContent(stats.loaned, "loaned-items", "loan-items-count",() => loanProgressBar(stats.totalItems, stats.loaned));
+    createStatsContent(stats.loaned, "overdue-items", "overdue-items-count");
 
 }
 async function updateMetrics(){
@@ -112,7 +113,7 @@ async function renderActiveLoans() {
     const content = loans.map(loan => {
         const item = equipment.find(e => e.id === loan.equipmentId);
         return `
-        <div class="loan-card" >
+        <div class="loan-card"> 
             <h4>${item ? item.name : 'Unknown Equipment'}</h4>
             <p><strong>Borrower:</strong> ${loan.borrowerName} (${loan.borrowerEmail})</p>
             <p><strong>Due Date:</strong> ${loan.dueDate}</p>
@@ -122,6 +123,7 @@ async function renderActiveLoans() {
 
     }).join('');
     loanSanitizer(container, content);
+    
     const returnBtns = document.querySelectorAll(".return-btn");
     returnBtns.forEach(button => {
         button.addEventListener("click", () => {
@@ -232,4 +234,9 @@ function loanProgressBar(totalItems, loanedItems) {
     progressBar.max = totalItems;
     progressBar.value = loanedItems;
     return progressBar
+}
+
+function overdueWarning(){
+    const loanCards = document.querySelectorAll(".loan-cards");
+    loanCards.forEach()
 }
