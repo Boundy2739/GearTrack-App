@@ -159,3 +159,29 @@ margin-top: 10px;
     justify-content: center;
     pointer-events: auto;
 }
+/*stats cards */
+.analytics-panel h2{
+    grid-area: heading;
+    text-align: center;
+}
+#total-items{
+    grid-area: total-items;
+    
+}
+#loaned-items{
+    grid-area: loaned;
+    
+}
+#overdue-items{
+    grid-area: overdue;
+    
+}
+
+#overdue-items, #total-items, #loaned-items{
+    background-color: #7180962b;
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}

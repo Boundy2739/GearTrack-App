@@ -72,6 +72,10 @@ body {
     box-shadow: var(--shadow-sm);
     border: 1px solid var(--border-color);
     grid-area: metrics;
+    display:grid;
+    grid-template-areas: "heading heading heading"
+                         "total-items loaned overdue";
+    gap:20px;
 }
 .equipment-panel {
     background-color: var(--card-bg);

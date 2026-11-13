@@ -44,15 +44,15 @@ function start() {
 
 async function renderSummary() {
     const stats = await dataService.getStats();
+    const overdueCount = document.querySelectorAll(".loan-card.overdue").length;
     createStatsContent(stats.totalItems, "total-items","total-items-count");
     createStatsContent(stats.loaned, "loaned-items", "loan-items-count",() => loanProgressBar(stats.totalItems, stats.loaned));
-    createStatsContent(stats.loaned, "overdue-items", "overdue-items-count");
+    createStatsContent(overdueCount, "overdue-items", "overdue-items-count");
 
 }
 async function updateMetrics(){
     const stats = await dataService.getStats();
     updateStats("total-items-count","loan-items-count",stats.totalItems,stats.loaned,);
-    console.log(true)
     
 }
 
