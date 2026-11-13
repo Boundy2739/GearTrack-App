@@ -123,6 +123,7 @@ async function renderActiveLoans() {
 
     }).join('');
     loanSanitizer(container, content);
+    overdueWarning(document.querySelectorAll(".loan-card"));
     
     const returnBtns = document.querySelectorAll(".return-btn");
     returnBtns.forEach(button => {
@@ -237,6 +238,15 @@ function loanProgressBar(totalItems, loanedItems) {
 }
 
 function overdueWarning(){
-    const loanCards = document.querySelectorAll(".loan-cards");
-    loanCards.forEach()
+    const loanCards = document.querySelectorAll(".loan-card");
+    console.log(loanCards)
+    const currentDate = new Date();
+    console.log(currentDate)
+    let loanDate = '';
+    loanCards.forEach(loan => {
+        loanDate = new Date(loan.children[2].textContent.split(':')[1].trim());
+        if (loanDate < currentDate){
+            loan.classList.add("overdue")
+        }
+    })
 }
