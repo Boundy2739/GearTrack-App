@@ -46,7 +46,7 @@ async function renderSummary() {
     const stats = await dataService.getStats();
     const overdueCount = document.querySelectorAll(".loan-card.overdue").length;
     createStatsContent(stats.totalItems, "total-items","total-items-count");
-    createStatsContent(stats.loaned, "loaned-items", "loan-items-count",() => loanProgressBar(stats.totalItems, stats.loaned));
+    createStatsContent(stats.loaned, "loaned-items", "loan-items-count",() => loanProgressBar(stats.totalItems, stats.loaned),() => displayLoanPercentage(stats.totalItems, stats.loaned));
     createStatsContent(overdueCount, "overdue-items", "overdue-items-count");
 
 }
@@ -209,13 +209,16 @@ function debounce(func, delay) {
     };
 }
 
-function createStatsContent(stat, elementId, paragraphID,progressFunc) {
+function createStatsContent(stat, elementId, paragraphID,progressFunc,percentage) {
     const container = document.getElementById(elementId);
     const newP = document.createElement("p");
     newP.id = paragraphID;
     const newText = document.createTextNode(stat);
     newP.appendChild(newText);
     container.appendChild(newP);
+    if(percentage){
+        document.getElementById("loan-items-count").appendChild(percentage())
+    }
     if (progressFunc) {
         container.appendChild(progressFunc())
     }
@@ -235,6 +238,14 @@ function loanProgressBar(totalItems, loanedItems) {
     progressBar.max = totalItems;
     progressBar.value = loanedItems;
     return progressBar
+}
+function displayLoanPercentage(total,part){
+    const percentage = Math.round((part / total) * 100)
+    console.log(part)
+    const textNode = document.createTextNode(`(${percentage}%)`)
+    console.log(textNode)
+    return textNode
+
 }
 
 function overdueWarning(){
