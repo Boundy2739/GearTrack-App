@@ -45,9 +45,10 @@ function start() {
 async function renderSummary() {
     const stats = await dataService.getStats();
     const overdueCount = document.querySelectorAll(".loan-card.overdue").length;
-    createStatsContent(stats.totalItems, "total-items","total-items-count");
-    createStatsContent(stats.loaned, "loaned-items", "loan-items-count",() => loanProgressBar(stats.totalItems, stats.loaned),() => displayLoanPercentage(stats.totalItems, stats.loaned));
-    createStatsContent(overdueCount, "overdue-items", "overdue-items-count");
+    createStatsContent(stats.totalItems,"total-items-count");
+    createStatsContent(stats.loaned, "loan-items-count",);
+    loanProgressBar(stats.totalItems, stats.loaned)
+    createStatsContent(overdueCount, "overdue-items-count");
 
 }
 async function updateMetrics(){
@@ -209,19 +210,11 @@ function debounce(func, delay) {
     };
 }
 
-function createStatsContent(stat, elementId, paragraphID,progressFunc,percentage) {
-    const container = document.getElementById(elementId);
-    const newP = document.createElement("p");
-    newP.id = paragraphID;
-    const newText = document.createTextNode(stat);
-    newP.appendChild(newText);
-    container.appendChild(newP);
-    if(percentage){
-        document.getElementById("loan-items-count").appendChild(percentage())
-    }
-    if (progressFunc) {
-        container.appendChild(progressFunc())
-    }
+function createStatsContent(stat, elementId) {
+        const element = document.getElementById(elementId);
+        element.textContent = stat;
+    
+    
 }
 function updateStats(...args){
     const progressBar = document.getElementById("loan-progress-bar");
@@ -233,18 +226,16 @@ function updateStats(...args){
 
 }
 function loanProgressBar(totalItems, loanedItems) {
-    const progressBar = document.createElement("progress");
-    progressBar.id = 'loan-progress-bar';
+    const progressBar = document.getElementById('loan-progress-bar');
     progressBar.max = totalItems;
     progressBar.value = loanedItems;
-    return progressBar
+    displayLoanPercentage(totalItems,loanedItems)
 }
 function displayLoanPercentage(total,part){
     const percentage = Math.round((part / total) * 100)
     console.log(part)
-    const textNode = document.createTextNode(`(${percentage}%)`)
-    console.log(textNode)
-    return textNode
+    const textNode = document.createTextNode(`${percentage}%`)
+    document.getElementById("percentage").textContent = textNode.textContent;
 
 }
 
