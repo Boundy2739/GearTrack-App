@@ -44,7 +44,9 @@ const initialEquipment = [
     { id: 'EQ-102', name: 'Sony FX3', category: 'Cameras', status: 'loaned' },
     { id: 'EQ-103', name: 'Manfrotto Tripod', category: 'Accessories', status: 'available' },
     { id: 'EQ-104', name: 'MacBook Pro 16"', category: 'Laptops', status: 'available' },
-    { id: 'EQ-105', name: 'Acer Nitro GTX1650', category: 'Laptops', status: 'available' }
+    { id: 'EQ-105', name: 'Acer Nitro GTX1650', category: 'Laptops', status: 'available' },
+    { id: 'EQ-106', name: 'Kodak PIXPRO AZ255', category: 'Cameras', status: 'loaned' },
+    { id: 'EQ-107', name: 'Hohem iSteady M7', category: 'Accesories', status: 'loaned' }
 ];
 
 /**

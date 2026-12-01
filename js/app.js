@@ -103,6 +103,7 @@ async function renderEquipmentList() {
  */
 async function renderActiveLoans() {
     const container = document.getElementById('active-loans-list');
+    container.innerHTML = ``;
     const loans = await dataService.getLoans();
     const equipment = await dataService.getEquipment();
 
@@ -110,20 +111,23 @@ async function renderActiveLoans() {
         container.innerHTML = '<p>No active loans.</p>';
         return;
     }
-
+    
     const content = loans.map(loan => {
         const item = equipment.find(e => e.id === loan.equipmentId);
-        return `
+        container.append(sanitisedBorrowerCard(item,loan))
+        
+         /*`
         <div class="loan-card"> 
             <h4>${item ? item.name : 'Unknown Equipment'}</h4>
             <p><strong>Borrower:</strong> ${loan.borrowerName} (${loan.borrowerEmail})</p>
             <p><strong>Due Date:</strong> ${loan.dueDate}</p>
             <button class="return-btn" id="${loan.id}">Return</button>
         </div>
-        `;
+        `*/;
 
     }).join('');
-    loanSanitizer(container, content);
+    console.log(content);
+    
     overdueWarning(document.querySelectorAll(".loan-card"));
 
     const returnBtns = document.querySelectorAll(".return-btn");
@@ -143,7 +147,6 @@ function openBorrowForm(itemId) {
     
     const submitForm = async () => {
         const errorMessage = checkEmptyInputs();
-        console.log("click");
         if (!errorMessage) {
             await submitLoanForm(itemId);
             renderActiveLoans()
@@ -257,6 +260,7 @@ function overdueWarning() {
     console.log(currentDate)
     let loanDate = '';
     loanCards.forEach(loan => {
+        console.log(loan.children[2].textContent);
         loanDate = new Date(loan.children[2].textContent.split(':')[1].trim());
         if (loanDate < currentDate) {
             loan.classList.add("overdue")
@@ -303,4 +307,38 @@ function removeFormErrorMsg(){
     if(document.getElementById("form-error-div")){
         document.getElementById("form-error-div").remove()
     }
+}
+function sanitisedBorrowerCard(item,loan){
+    
+    const card = document.createElement("div");
+    card.className = "loan-card";
+    const loanHeading = document.createElement("h4");
+
+    const returnBtn = document.createElement("button");
+    returnBtn.className = "return-btn";
+    returnBtn.id = loan.id;
+    returnBtn.textContent = "Return";
+    
+    const p1 = document.createElement("p");
+    const strong1 = document.createElement("strong");
+    strong1.textContent = "Borrower :"
+    p1.append(strong1);
+    p1.textContent += `${loan.borrowerName} (${loan.borrowerEmail})`;
+    
+    const p2 = document.createElement("p");
+    const strong2 = document.createElement("strong");
+    strong2.textContent = "Due date :"
+    p2.append(strong2);
+    p2.textContent += loan.dueDate;
+    
+    
+    loanHeading.textContent = item ? item.name : 'Unknown Equipment';
+    
+    
+    card.appendChild(loanHeading);
+    card.appendChild(p1);
+    card.appendChild(p2);
+    card.appendChild(returnBtn);
+    return card;
+
 }
