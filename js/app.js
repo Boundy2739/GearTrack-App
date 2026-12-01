@@ -135,24 +135,27 @@ async function renderActiveLoans() {
 }
 
 function openBorrowForm(itemId) {
-
+    removeFormErrorMsg();
     const modalForm = document.getElementById('modal-form');
     modalForm.id = 'modal-form-active';
     const closeFormBtn = document.getElementById('close-popup');
     const submitLoanBtn = document.getElementById('submit-loan-request');
-    const errorMessage = checkEmptyInputs();
+    
     const submitForm = async () => {
+        const errorMessage = checkEmptyInputs();
+        console.log("click");
         if (!errorMessage) {
             await submitLoanForm(itemId);
             renderActiveLoans()
             renderEquipmentList();
             updateMetrics();
+            submitLoanBtn.removeEventListener("click", submitForm);
 
         }
         else{
             displayFormError(errorMessage);
         }
-        submitLoanBtn.removeEventListener("click", submitForm);
+        
     }
     closeFormBtn.addEventListener("click", () => {
         closeBorrowForm(modalForm);
@@ -168,6 +171,7 @@ async function submitLoanForm(itemId) {
 function closeBorrowForm(form) {
     document.getElementById("loan-popup-form").reset()
     form.id = 'modal-form';
+    removeFormErrorMsg();
 }
 function getLoanFormData(itemId) {
     const formData =
@@ -276,6 +280,7 @@ function checkEmptyInputs() {
         error = "Insert the return date";
     }
     else if (!email || !email.value.trim()) {
+        
         error = "Insert your email";
     }
     
@@ -283,7 +288,9 @@ function checkEmptyInputs() {
 
 }
 function displayFormError(error){
+    removeFormErrorMsg();
     const errorDiv = document.createElement("div");
+    errorDiv.id = "form-error-div";
     const errorParagraph = document.createElement("p");
     errorParagraph.classList.add("error-message");
     errorParagraph.textContent = error;
@@ -291,4 +298,9 @@ function displayFormError(error){
     document.querySelector(".form-inputs").parentNode.insertBefore(errorDiv, document.querySelector(".form-inputs"));
 
 
+}
+function removeFormErrorMsg(){
+    if(document.getElementById("form-error-div")){
+        document.getElementById("form-error-div").remove()
+    }
 }

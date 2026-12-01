@@ -129,7 +129,8 @@
 #loan-popup-form {
     width:400px;
     display: grid;
-    grid-template-areas: "inputs"
+    grid-template-areas: "error-message"
+                         "inputs"
                          "buttons";
     
     background-color: #ffffff;
@@ -141,6 +142,15 @@
 }
 .form-inputs{
     grid-area: inputs;
+
+}
+.error-message{
+    display:flex;
+    justify-content: center;
+    grid-area:error-message;
+    color:red;
+    font-size: 24px;
+    font-weight: bold;
 
 }
 .form-buttons{
