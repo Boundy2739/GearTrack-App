@@ -45,20 +45,20 @@ function start() {
 async function renderSummary() {
     const stats = await dataService.getStats();
     const overdueCount = document.querySelectorAll(".loan-card.overdue").length;
-    createStatsContent(stats.totalItems,"total-items-count");
+    createStatsContent(stats.totalItems, "total-items-count");
     createStatsContent(stats.loaned, "loan-items-count",);
     loanProgressBar(stats.totalItems, stats.loaned)
     createStatsContent(overdueCount, "overdue-items-count");
 
 }
-async function updateMetrics(){
+async function updateMetrics() {
     const stats = await dataService.getStats();
-    updateStats("total-items-count","loan-items-count",stats.totalItems,stats.loaned,);
-    
+    updateStats("total-items-count", "loan-items-count", stats.totalItems, stats.loaned,);
+
 }
 
 async function renderEquipmentList() {
-    const itemName = document.getElementById("search-bar").value.toLocaleLowerCase() 
+    const itemName = document.getElementById("search-bar").value.toLocaleLowerCase()
     const selectedFilter = document.getElementById("equipment-filter").value.toLocaleLowerCase()
     const container = document.getElementById('equipment-list');
     const items = await dataService.getEquipment();
@@ -125,7 +125,7 @@ async function renderActiveLoans() {
     }).join('');
     loanSanitizer(container, content);
     overdueWarning(document.querySelectorAll(".loan-card"));
-    
+
     const returnBtns = document.querySelectorAll(".return-btn");
     returnBtns.forEach(button => {
         button.addEventListener("click", () => {
@@ -140,11 +140,18 @@ function openBorrowForm(itemId) {
     modalForm.id = 'modal-form-active';
     const closeFormBtn = document.getElementById('close-popup');
     const submitLoanBtn = document.getElementById('submit-loan-request');
+    const errorMessage = checkEmptyInputs();
     const submitForm = async () => {
-        await submitLoanForm(itemId);
-        renderActiveLoans()
-        renderEquipmentList();
-        updateMetrics();
+        if (!errorMessage) {
+            await submitLoanForm(itemId);
+            renderActiveLoans()
+            renderEquipmentList();
+            updateMetrics();
+
+        }
+        else{
+            displayFormError(errorMessage);
+        }
         submitLoanBtn.removeEventListener("click", submitForm);
     }
     closeFormBtn.addEventListener("click", () => {
@@ -159,7 +166,7 @@ async function submitLoanForm(itemId) {
     closeBorrowForm(document.getElementById('modal-form-active'));
 }
 function closeBorrowForm(form) {
-    document.getElementById("borrow-popup-form").reset()
+    document.getElementById("loan-popup-form").reset()
     form.id = 'modal-form';
 }
 function getLoanFormData(itemId) {
@@ -211,15 +218,15 @@ function debounce(func, delay) {
 }
 
 function createStatsContent(stat, elementId) {
-        const element = document.getElementById(elementId);
-        element.textContent = stat;
-    
-    
+    const element = document.getElementById(elementId);
+    element.textContent = stat;
+
+
 }
-function updateStats(...args){
+function updateStats(...args) {
     const progressBar = document.getElementById("loan-progress-bar");
     document.getElementById(args[0]).innerHTML = args[2];
-    document.getElementById(args[1]).innerHTML= args[3];
+    document.getElementById(args[1]).innerHTML = args[3];
     progressBar.max = args[2];
     progressBar.value = args[3]
 
@@ -229,9 +236,9 @@ function loanProgressBar(totalItems, loanedItems) {
     const progressBar = document.getElementById('loan-progress-bar');
     progressBar.max = totalItems;
     progressBar.value = loanedItems;
-    displayLoanPercentage(totalItems,loanedItems)
+    displayLoanPercentage(totalItems, loanedItems)
 }
-function displayLoanPercentage(total,part){
+function displayLoanPercentage(total, part) {
     const percentage = Math.round((part / total) * 100)
     console.log(part)
     const textNode = document.createTextNode(`${percentage}%`)
@@ -239,7 +246,7 @@ function displayLoanPercentage(total,part){
 
 }
 
-function overdueWarning(){
+function overdueWarning() {
     const loanCards = document.querySelectorAll(".loan-card");
     console.log(loanCards)
     const currentDate = new Date();
@@ -247,8 +254,41 @@ function overdueWarning(){
     let loanDate = '';
     loanCards.forEach(loan => {
         loanDate = new Date(loan.children[2].textContent.split(':')[1].trim());
-        if (loanDate < currentDate){
+        if (loanDate < currentDate) {
             loan.classList.add("overdue")
         }
     })
+}
+function checkEmptyInputs() {
+    console.log("checking input")
+    let error;
+    const fname = document.getElementById("fname");
+    const lname = document.getElementById("lname");
+    const date = document.getElementById("date-input");
+    const email = document.getElementById("email-input");
+    if (!fname || !fname.value.trim()) {
+        error = "Insert your name";
+    }
+    else if (!lname || !lname.value.trim()) {
+        error = "Insert your surname";
+    }
+    else if (!date || !date.value.trim()) {
+        error = "Insert the return date";
+    }
+    else if (!email || !email.value.trim()) {
+        error = "Insert your email";
+    }
+    
+    return error;
+
+}
+function displayFormError(error){
+    const errorDiv = document.createElement("div");
+    const errorParagraph = document.createElement("p");
+    errorParagraph.classList.add("error-message");
+    errorParagraph.textContent = error;
+    errorDiv.appendChild(errorParagraph);
+    document.querySelector(".form-inputs").parentNode.insertBefore(errorDiv, document.querySelector(".form-inputs"));
+
+
 }
