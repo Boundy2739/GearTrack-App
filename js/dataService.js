@@ -61,6 +61,22 @@ const initialLoans = [
         borrowerEmail: 'alexroot@college.ac.uk',
         dueDate: '2026-08-15',
         status: 'active'
+    },
+    {
+        id: 'LN-502',
+        equipmentId: 'EQ-106',
+        borrowerName: 'Alex Root',
+        borrowerEmail: 'alexroot@college.ac.uk',
+        dueDate: '2026-11-15',
+        status: 'active'
+    },
+    {
+        id: 'LN-503',
+        equipmentId: 'EQ-107',
+        borrowerName: 'Alex Root',
+        borrowerEmail: 'alexroot@college.ac.uk',
+        dueDate: '2026-12-15',
+        status: 'active'
     }
 ];
 

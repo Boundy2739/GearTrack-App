@@ -63,15 +63,18 @@ async function renderEquipmentList() {
     const container = document.getElementById('equipment-list');
     const items = await dataService.getEquipment();
     let filteredItems = [];
-
+    console.log(selectedFilter);
     if (selectedFilter) {
-        filteredItems = items.filter(item => item.category == selectedFilter && item.name.toLocaleLowerCase().includes(itemName));
+        filteredItems = items.filter(item => item.category.toLocaleLowerCase() == selectedFilter && item.name.toLocaleLowerCase().includes(itemName));
+        console.log(filteredItems);
 
     }
     else {
         filteredItems = items.filter(item => item.name.toLocaleLowerCase().includes(itemName));
+        console.log(filteredItems);
 
     }
+    console.log(filteredItems);
 
     if (filteredItems.length == 0) {
         container.innerHTML = `<p class="no-items">Couldn't find any results for <strong>"${itemName}"</strong></p>`;
