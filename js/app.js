@@ -5,6 +5,7 @@
  */
 
 import { dataService } from './dataService.js';
+import doughnut from './doughnutChart.js';
 
 window.addEventListener("DOMContentLoaded", start);
 
@@ -78,6 +79,7 @@ async function renderEquipmentList() {
 
     if (filteredItems.length == 0) {
         container.innerHTML = `<p class="no-items">Couldn't find any results for <strong>"${itemName}"</strong></p>`;
+      
     }
     else {
         container.innerHTML = filteredItems.map(item => `
@@ -117,19 +119,9 @@ async function renderActiveLoans() {
     
     const content = loans.map(loan => {
         const item = equipment.find(e => e.id === loan.equipmentId);
-        container.append(sanitisedBorrowerCard(item,loan))
-        
-         /*`
-        <div class="loan-card"> 
-            <h4>${item ? item.name : 'Unknown Equipment'}</h4>
-            <p><strong>Borrower:</strong> ${loan.borrowerName} (${loan.borrowerEmail})</p>
-            <p><strong>Due Date:</strong> ${loan.dueDate}</p>
-            <button class="return-btn" id="${loan.id}">Return</button>
-        </div>
-        `*/;
+        container.append(sanitisedBorrowerCard(item,loan));
 
     }).join('');
-    console.log(content);
     
     overdueWarning(document.querySelectorAll(".loan-card"));
 
@@ -258,9 +250,8 @@ function displayLoanPercentage(total, part) {
 
 function overdueWarning() {
     const loanCards = document.querySelectorAll(".loan-card");
-    console.log(loanCards)
     const currentDate = new Date();
-    console.log(currentDate)
+
     let loanDate = '';
     loanCards.forEach(loan => {
         console.log(loan.children[2].textContent);
@@ -345,3 +336,5 @@ function sanitisedBorrowerCard(item,loan){
     return card;
 
 }
+
+
