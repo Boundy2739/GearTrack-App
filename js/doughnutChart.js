@@ -1,33 +1,52 @@
 
-import Chart from 'chart.js/auto';
+
 const data = {
     labels: [
-      'Loaned',
-      'Available',
+        
+        'Loaned',
+        'Available'
+        
     ],
     datasets: [{
-      label: 'Something',
-      data: [300,100],
-      backgroundColor: [
-        'rgb(255, 99, 132)',
-        'rgb(54, 162, 235)'
-      ],
-      hoverOffset: 4
+        label: 'Accessories',
+        data: [],
+        backgroundColor: [
+            'rgb(255, 99, 132)' ,/*red*/
+            'rgb(75, 192, 120)'/*green*/
+            
+        ],
+        hoverOffset: 4
+    },
+    {
+        label: 'Cameras',
+        data: [],
+        backgroundColor: [
+            'rgb(255, 99, 132)',
+            'rgb(54, 162, 235)'
+        ],
+        hoverOffset: 4
+    },
+    {
+        label: 'Laptops',
+        data: [],
+        backgroundColor: [
+            'rgb(255, 99, 132)',
+            'rgb(54, 162, 235)'
+        ],
+       
+        hoverOffset: 4
     }]
-  };
+};
 
 const config = {
     type: 'doughnut',
     data: data,
-  };
-  
+    
+};
 
-const doughnut = {
+
+export const doughnut = {
     actions: [],
     config: config,
-  };
+};
 
-const ctx =document.getElementById("myChart").getContext('2d');
-const chart = new Chart(ctx,config)
-  
-export default chart;

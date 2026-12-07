@@ -46,7 +46,7 @@ const initialEquipment = [
     { id: 'EQ-104', name: 'MacBook Pro 16"', category: 'Laptops', status: 'available' },
     { id: 'EQ-105', name: 'Acer Nitro GTX1650', category: 'Laptops', status: 'available' },
     { id: 'EQ-106', name: 'Kodak PIXPRO AZ255', category: 'Cameras', status: 'loaned' },
-    { id: 'EQ-107', name: 'Hohem iSteady M7', category: 'Accesories', status: 'loaned' }
+    { id: 'EQ-107', name: 'Hohem iSteady M7', category: 'Accessories', status: 'loaned' }
 ];
 
 /**
@@ -159,11 +159,20 @@ export const dataService = {
     
     async getStats(){
         const items = await this.getEquipment();
-        const loanedItems = items.filter(item => item.status == 'loaned');
-        console.log(loanedItems);
+        const cameras = items.filter(item => item.category == 'Cameras');
+        const laptops = items.filter(item => item.category == 'Laptops');
+        const accessories = items.filter(item => item.category == 'Accessories');
+        
+        const loanedItems = items.filter(i => i.status == 'loaned');
+        const loanedCameras= cameras.filter(i => i.status == 'loaned');
+        const loanedLaptops = laptops.filter(i => i.status == 'loaned');
+        const loanedAccessories = accessories.filter(i => i.status == 'loaned');
+
         const stats = {
             totalItems: items.length,
-            loaned: loanedItems.length
+            loaned: loanedItems.length,
+            availableAccessories: accessories.length - loanedAccessories.length,
+            loanedAccessories: loanedAccessories.length
         }
         return stats;
 

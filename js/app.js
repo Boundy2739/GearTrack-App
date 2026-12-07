@@ -5,7 +5,8 @@
  */
 
 import { dataService } from './dataService.js';
-import doughnut from './doughnutChart.js';
+import Chart from 'chart.js/auto';
+import { doughnut } from './doughnutChart.js';
 
 window.addEventListener("DOMContentLoaded", start);
 
@@ -48,7 +49,7 @@ async function renderSummary() {
     const overdueCount = document.querySelectorAll(".loan-card.overdue").length;
     createStatsContent(stats.totalItems, "total-items-count");
     createStatsContent(stats.loaned, "loan-items-count",);
-    loanProgressBar(stats.totalItems, stats.loaned)
+    loanProgressBar(stats);
     createStatsContent(overdueCount, "overdue-items-count");
 
 }
@@ -79,7 +80,7 @@ async function renderEquipmentList() {
 
     if (filteredItems.length == 0) {
         container.innerHTML = `<p class="no-items">Couldn't find any results for <strong>"${itemName}"</strong></p>`;
-      
+
     }
     else {
         container.innerHTML = filteredItems.map(item => `
@@ -116,13 +117,13 @@ async function renderActiveLoans() {
         container.innerHTML = '<p>No active loans.</p>';
         return;
     }
-    
+
     const content = loans.map(loan => {
         const item = equipment.find(e => e.id === loan.equipmentId);
-        container.append(sanitisedBorrowerCard(item,loan));
+        container.append(sanitisedBorrowerCard(item, loan));
 
     }).join('');
-    
+
     overdueWarning(document.querySelectorAll(".loan-card"));
 
     const returnBtns = document.querySelectorAll(".return-btn");
@@ -139,7 +140,7 @@ function openBorrowForm(itemId) {
     modalForm.id = 'modal-form-active';
     const closeFormBtn = document.getElementById('close-popup');
     const submitLoanBtn = document.getElementById('submit-loan-request');
-    
+
     const submitForm = async () => {
         const errorMessage = checkEmptyInputs();
         if (!errorMessage) {
@@ -150,10 +151,10 @@ function openBorrowForm(itemId) {
             submitLoanBtn.removeEventListener("click", submitForm);
 
         }
-        else{
+        else {
             displayFormError(errorMessage);
         }
-        
+
     }
     closeFormBtn.addEventListener("click", () => {
         closeBorrowForm(modalForm);
@@ -234,11 +235,22 @@ function updateStats(...args) {
 
 
 }
-function loanProgressBar(totalItems, loanedItems) {
+function loanProgressBar(stats) {
     const progressBar = document.getElementById('loan-progress-bar');
-    progressBar.max = totalItems;
-    progressBar.value = loanedItems;
-    displayLoanPercentage(totalItems, loanedItems)
+    progressBar.max = stats.totalItems;
+    progressBar.value = stats.loaned;
+    displayLoanPercentage(progressBar.max,progressBar.value)
+    doughnutCharts(stats);
+}
+function doughnutCharts(stats) {
+    
+    const 
+    accessoriesChart = doughnut.config.data.datasets[0],
+    camerasChart = doughnut.config.data.datasets[1],
+    laptopsChart = doughnut.config.data.datasets[2];
+    accessoriesChart.data = [stats.loanedAccessories,stats.availableAccessories]
+    const ctx = document.getElementById("accessories-chart").getContext('2d');
+    new Chart(ctx, doughnut.config)
 }
 function displayLoanPercentage(total, part) {
     const percentage = Math.round((part / total) * 100)
@@ -278,14 +290,14 @@ function checkEmptyInputs() {
         error = "Insert the return date";
     }
     else if (!email || !email.value.trim()) {
-        
+
         error = "Insert your email";
     }
-    
+
     return error;
 
 }
-function displayFormError(error){
+function displayFormError(error) {
     removeFormErrorMsg();
     const errorDiv = document.createElement("div");
     errorDiv.id = "form-error-div";
@@ -297,13 +309,13 @@ function displayFormError(error){
 
 
 }
-function removeFormErrorMsg(){
-    if(document.getElementById("form-error-div")){
+function removeFormErrorMsg() {
+    if (document.getElementById("form-error-div")) {
         document.getElementById("form-error-div").remove()
     }
 }
-function sanitisedBorrowerCard(item,loan){
-    
+function sanitisedBorrowerCard(item, loan) {
+
     const card = document.createElement("div");
     card.className = "loan-card";
     const loanHeading = document.createElement("h4");
@@ -312,23 +324,23 @@ function sanitisedBorrowerCard(item,loan){
     returnBtn.className = "return-btn";
     returnBtn.id = loan.id;
     returnBtn.textContent = "Return";
-    
+
     const p1 = document.createElement("p");
     const strong1 = document.createElement("strong");
     strong1.textContent = "Borrower :"
     p1.append(strong1);
     p1.textContent += `${loan.borrowerName} (${loan.borrowerEmail})`;
-    
+
     const p2 = document.createElement("p");
     const strong2 = document.createElement("strong");
     strong2.textContent = "Due date :"
     p2.append(strong2);
     p2.textContent += loan.dueDate;
-    
-    
+
+
     loanHeading.textContent = item ? item.name : 'Unknown Equipment';
-    
-    
+
+
     card.appendChild(loanHeading);
     card.appendChild(p1);
     card.appendChild(p2);
