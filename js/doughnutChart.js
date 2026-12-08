@@ -21,6 +21,19 @@ const data = {
 const config = {
     type: 'doughnut',
     data: data,
+    options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            display:false,
+          },
+          title: {
+            display: true,
+            text: 'Chart.js Doughnut Chart'
+          }
+        }
+      },
+    
     
 };
 
@@ -28,6 +41,10 @@ const config = {
 const accessoriesConfig = structuredClone(config);
 const laptopsConfig = structuredClone(config);
 const camerasConfig = structuredClone(config);
+
+camerasConfig.options.plugins.title.text = "Cameras";
+laptopsConfig.options.plugins.title.text = "Laptops";
+accessoriesConfig.options.plugins.title.text = "Accessories";
 
 
 

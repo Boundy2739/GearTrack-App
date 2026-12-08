@@ -54,6 +54,7 @@ body {
     margin: 0 auto;
     display: grid;
     grid-template-areas: "metrics metrics"
+                         "charts charts"
                          "equipments loans";
     grid-template-columns: 1fr;
     gap: 24px;
@@ -101,3 +102,15 @@ body {
     padding-bottom: 8px;
     border-bottom: 2px solid var(--bg-color);
 }
+#charts-section{
+    display: flex;
+    flex-direction: row;
+    grid-area:charts;
+    background-color: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    gap:20px;
+    justify-content: center;
+    }

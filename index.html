@@ -36,6 +36,11 @@
                 <p id="overdue-items-count"></p>
             </div>
         </section>
+        <section id="charts-section">
+            <canvas id="accessories-chart" class="equipment-charts"></canvas>
+            <canvas id="cameras-chart" class="equipment-charts"></canvas>
+            <canvas id="laptops-chart" class="equipment-charts"></canvas>
+        </section>
         <section class="equipment-panel">
             <h2>Available Equipment</h2>
             <input type="text" id="search-bar" class="search-bar" placeholder="search items">
@@ -64,15 +69,13 @@
                 </div>
                 <div class="form-buttons">
                     <button type="button" id="close-popup">Close popup</button>
-                    <button type="button"  id="submit-loan-request">Checkout</button>
+                    <button type="button" id="submit-loan-request">Checkout</button>
                 </div>
 
             </form>
-            
+
         </section>
-        <canvas id="accessories-chart" class="equipment-charts"></canvas>
-        <canvas id="cameras-chart" class="equipment-charts"></canvas>
-        <canvas id="laptops-chart" class="equipment-charts"></canvas>
+        
     </main>
 
     <script type="importmap">
