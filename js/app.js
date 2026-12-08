@@ -64,20 +64,8 @@ async function renderEquipmentList() {
     const selectedFilter = document.getElementById("equipment-filter").value.toLocaleLowerCase()
     const container = document.getElementById('equipment-list');
     const items = await dataService.getEquipment();
-    let filteredItems = [];
-    console.log(selectedFilter);
-    if (selectedFilter) {
-        filteredItems = items.filter(item => item.category.toLocaleLowerCase() == selectedFilter && item.name.toLocaleLowerCase().includes(itemName));
-        console.log(filteredItems);
-
-    }
-    else {
-        filteredItems = items.filter(item => item.name.toLocaleLowerCase().includes(itemName));
-        console.log(filteredItems);
-
-    }
-    console.log(filteredItems);
-
+    
+    let filteredItems = findItem(selectedFilter,itemName,items);
     if (filteredItems.length == 0) {
         container.innerHTML = `<p class="no-items">Couldn't find any results for <strong>"${itemName}"</strong></p>`;
 
@@ -193,14 +181,7 @@ async function dropDownMenu() {
     const dropDownList = document.getElementById("equipment-filter");
     dropDownList.innerHTML += categories.map(category => `<option value="${category}">${category}</option>`).join('');
 }
-function loanSanitizer(container, content) {
-    const sanitizer = new Sanitizer({
-        removeElements: ["script", "img"]
-    });
 
-    container.setHTML(content, { sanitizer });
-
-}
 async function returnItem(loanId) {
     await dataService.deleteLoan(loanId);
     renderActiveLoans();
@@ -356,5 +337,17 @@ function sanitisedBorrowerCard(item, loan) {
     return card;
 
 }
+function findItem(selectedCategory,itemName,items){
+    let results;
+    if (selectedCategory) {
+        results = items.filter(item => item.category.toLocaleLowerCase() == selectedCategory && item.name.toLocaleLowerCase().includes(itemName));
+        
 
+    }
+    else {
+        results = items.filter(item => item.name.toLocaleLowerCase().includes(itemName) || item.id.toLocaleLowerCase().includes(itemName));
+
+    }
+    return results;
+}
 
