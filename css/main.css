@@ -103,6 +103,10 @@ body {
     border-bottom: 2px solid var(--bg-color);
 }
 #charts-section{
+    display: none;
+    
+    }
+#charts-section-visible{
     display: flex;
     flex-direction: row;
     grid-area:charts;
@@ -113,4 +117,5 @@ body {
     border: 1px solid var(--border-color);
     gap:20px;
     justify-content: center;
+    
     }

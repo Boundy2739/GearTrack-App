@@ -15,13 +15,14 @@ window.addEventListener("DOMContentLoaded", start);
  */
 
 function start() {
-    console.log(document.getElementById("total-items").id)
     const searchedItem = document.getElementById("search-bar");
     const selectedFilter = document.getElementById("equipment-filter");
+    
     dropDownMenu();
-    /*renderEquipmentList(searchedItem.value,selectedFilter.value);*/
     renderActiveLoans();
     renderSummary();
+    const showChartsBtn = document.getElementById("show-charts");
+    const hideChartsBtn = document.getElementById("hide-charts");
     const updateList = debounce(renderEquipmentList, 500);
     updateList()
     selectedFilter.addEventListener("change", () => {
@@ -32,7 +33,8 @@ function start() {
     searchedItem.addEventListener("input", () => {
         updateList();
     })
-
+    showChartsBtn.addEventListener("click",() => {displayCharts()});
+    hideChartsBtn.addEventListener("click",() => {hideCharts()});
 
 
 
@@ -350,4 +352,9 @@ function findItem(selectedCategory,itemName,items){
     }
     return results;
 }
-
+function displayCharts(){
+    document.getElementById("charts-section").id = "charts-section-visible";
+}
+function hideCharts(){
+    document.getElementById("charts-section-visible").id = "charts-section";
+}
