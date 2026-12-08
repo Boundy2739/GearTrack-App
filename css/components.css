@@ -1,4 +1,28 @@
 /* css/components.css - Component level styles */
+/*Search bar and category dropdown*/
+#search-items-section {
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+#search-bar {
+    min-width: 250px;
+    border-style: groove;
+    padding: 5px;
+    margin-right: 10px;
+}
+
+#equipment-filter {
+    border: 2px solid #dddddd;
+    background: #eeeeee;
+    padding: 5px;
+    transition: 0.4s;
+}
+#equipment-filter:hover{
+    background: #dddddd;
+}
+
+
 
 /* Item Lists */
 .item-list {
@@ -127,12 +151,12 @@
 /* Loan request form
 */
 #loan-popup-form {
-    width:400px;
+    width: 400px;
     display: grid;
     grid-template-areas: "error-message"
-                         "inputs"
-                         "buttons";
-    
+        "inputs"
+        "buttons";
+
     background-color: #ffffff;
     padding: 20px;
     border-radius: 10px;
@@ -140,26 +164,30 @@
 
 
 }
-.form-inputs{
+
+.form-inputs {
     grid-area: inputs;
 
 }
-.error-message{
-    display:flex;
+
+.error-message {
+    display: flex;
     justify-content: center;
-    grid-area:error-message;
-    color:red;
+    grid-area: error-message;
+    color: red;
     font-size: 24px;
     font-weight: bold;
 
 }
-.form-buttons{
+
+.form-buttons {
     grid-area: buttons;
     display: flex;
     justify-content: center;
-    gap:10px;
+    gap: 10px;
 }
-#submit-loan-request{
+
+#submit-loan-request {
     display: inline-block;
     padding: 8px 16px;
     font-size: 0.875rem;
@@ -173,7 +201,7 @@
 }
 
 #loan-popup-form input {
-    padding:5px;
+    padding: 5px;
     width: 100%;
     border-style: ridge;
 }
@@ -234,7 +262,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    
+
 }
 
 #loan-progress-bar {
@@ -243,32 +271,35 @@
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
-    
+
     background-color: rgba(0, 255, 13, 0.473);
     border-radius: 5px;
     border: none;
 }
 
 #loan-progress-bar::-moz-progress-bar {
-    background-color:rgb(255, 0, 0);
+    background-color: rgb(255, 0, 0);
     transition: width 1s ease-in;
-    
+
 }
+
 #loan-progress-bar::-webkit-progress-value {
     border-radius: 5px;
     border: none;
     background-color: rgb(255, 0, 0);
     transition: width 1s ease-in-out;
 }
+
 #loan-progress-bar::-webkit-progress-bar {
     border-radius: 5px;
     border: none;
     background-color: rgba(0, 255, 13, 0.473);
-    
+
 }
+
 /*Charts*/
 
-.equipment-charts{
+.equipment-charts {
     max-width: 200px;
     max-height: 200px;
 }

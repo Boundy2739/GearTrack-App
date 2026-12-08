@@ -43,10 +43,13 @@
         </section>
         <section class="equipment-panel">
             <h2>Available Equipment</h2>
-            <input type="text" id="search-bar" class="search-bar" placeholder="search items">
-            <select name="" id="equipment-filter">
-                <option value="">All</option>
-            </select>
+            <section id="search-items-section">
+                <input type="text" id="search-bar" class="search-bar"
+                    placeholder="search items by name or id (e.g. EQ-101)" aria-label="search-bar">
+                <select name="" id="equipment-filter">
+                    <option value="">All</option>
+                </select>
+            </section>
             <ul id="equipment-list" class="item-list"></ul>
         </section>
 
@@ -75,7 +78,7 @@
             </form>
 
         </section>
-        
+
     </main>
 
     <script type="importmap">
