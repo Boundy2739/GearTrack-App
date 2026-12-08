@@ -16,28 +16,8 @@ const data = {
             
         ],
         hoverOffset: 4
-    },
-    {
-        label: 'Cameras',
-        data: [],
-        backgroundColor: [
-            'rgb(255, 99, 132)',
-            'rgb(54, 162, 235)'
-        ],
-        hoverOffset: 4
-    },
-    {
-        label: 'Laptops',
-        data: [],
-        backgroundColor: [
-            'rgb(255, 99, 132)',
-            'rgb(54, 162, 235)'
-        ],
-       
-        hoverOffset: 4
     }]
 };
-
 const config = {
     type: 'doughnut',
     data: data,
@@ -45,8 +25,16 @@ const config = {
 };
 
 
+const accessoriesConfig = structuredClone(config);
+const laptopsConfig = structuredClone(config);
+const camerasConfig = structuredClone(config);
+
+
+
 export const doughnut = {
     actions: [],
-    config: config,
+    camerasConfig,
+    laptopsConfig,
+    accessoriesConfig
 };
 

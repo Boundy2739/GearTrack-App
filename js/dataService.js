@@ -173,6 +173,7 @@ export const dataService = {
             loaned: loanedItems.length,
             availableAccessories: accessories.length - loanedAccessories.length,
             loanedAccessories: loanedAccessories.length
+            
         }
         return stats;
 

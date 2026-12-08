@@ -245,12 +245,20 @@ function loanProgressBar(stats) {
 function doughnutCharts(stats) {
     
     const 
-    accessoriesChart = doughnut.config.data.datasets[0],
-    camerasChart = doughnut.config.data.datasets[1],
-    laptopsChart = doughnut.config.data.datasets[2];
+    accessoriesChart = doughnut.accessoriesConfig.data.datasets[0],
+    camerasChart = doughnut.camerasConfig.data.datasets[0],
+    laptopsChart = doughnut.laptopsConfig.data.datasets[0];
+    
+    
     accessoriesChart.data = [stats.loanedAccessories,stats.availableAccessories]
+    camerasChart.data = [stats.loanedCameras,stats.availableCameras]
+    laptopsChart.data = [stats.loanedLaptops,stats.availableLaptops]
+    
     const ctx = document.getElementById("accessories-chart").getContext('2d');
-    new Chart(ctx, doughnut.config)
+    new Chart(ctx, doughnut.accessoriesConfig)
+    new Chart(document.getElementById("cameras-chart").getContext('2d'), doughnut.camerasConfig)
+    new Chart(document.getElementById("laptops-chart").getContext('2d'), doughnut.laptopsConfig)
+    console.log(stats)
 }
 function displayLoanPercentage(total, part) {
     const percentage = Math.round((part / total) * 100)
