@@ -54,7 +54,7 @@ body {
     margin: 0 auto;
     display: grid;
     grid-template-areas: "metrics metrics"
-                         "charts charts"
+                         "chart-panel chart-panel"
                          "equipments loans";
     grid-template-columns: 1fr;
     gap: 24px;
@@ -106,16 +106,16 @@ body {
     display: none;
     
     }
-#charts-section-visible{
-    display: flex;
-    flex-direction: row;
-    grid-area:charts;
+#charts-section{
+    display: grid;
+    grid-template-areas: "buttons buttons"
+                         "charts charts";
+    grid-area:chart-panel;
     background-color: var(--card-bg);
     border-radius: var(--radius);
     padding: 20px;
     box-shadow: var(--shadow-sm);
     border: 1px solid var(--border-color);
-    gap:20px;
-    justify-content: center;
+    
     
     }

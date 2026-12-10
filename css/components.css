@@ -18,7 +18,8 @@
     padding: 5px;
     transition: 0.4s;
 }
-#equipment-filter:hover{
+
+#equipment-filter:hover {
     background: #dddddd;
 }
 
@@ -261,8 +262,18 @@
     border-radius: 10px;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    height: fit-content;
 
+
+}
+
+#loaned-items {
+    align-items: center;
+}
+
+#overdue-items-count,
+#total-items-count {
+    font-size: larger;
 }
 
 #loan-progress-bar {
@@ -298,13 +309,38 @@
 }
 
 /*Charts*/
+.accordion-buttons {
+    align-self: center;
+    grid-area: buttons;
+
+}
+
+.accordion-buttons button {
+    background-color: transparent;
+    border-style: unset;
+    font-size: larger;
+    font-weight: 500;
+}
 
 .equipment-charts {
+    display: none;
+
+    grid-area: charts;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.equipment-charts canvas {
     max-width: 200px;
     max-height: 200px;
 }
-#show-charts-visible{
 
+#show-charts, #hide-charts {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
 }
 #hide-charts{
     display:none;

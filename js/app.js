@@ -380,12 +380,14 @@ function findItem(selectedCategory,itemName,items){
     return results;
 }
 function displayCharts(showBtn,hideBtn){
-    document.getElementById("charts-section").id = "charts-section-visible";
-    hideBtn.style.display = "block";
+    const charts = document.querySelectorAll(".equipment-charts");
+    charts.forEach(chart => {chart.style.display = "flex"});
+    hideBtn.style.display = "flex";
     showBtn.style.display = "none";
 }
 function hideCharts(showBtn,hideBtn){
-    document.getElementById("charts-section-visible").id = "charts-section";
+    const charts = document.querySelectorAll(".equipment-charts");
+    charts.forEach(chart => {chart.style.display = "none"});
     hideBtn.style.display = "none";
-    showBtn.style.display = "block";
+    showBtn.style.display = "flex";
 }
