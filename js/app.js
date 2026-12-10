@@ -18,6 +18,7 @@ function start() {
     const searchedItem = document.getElementById("search-bar");
     const selectedFilter = document.getElementById("equipment-filter");
     
+    
     dropDownMenu();
     renderActiveLoans();
     renderSummary();
@@ -33,8 +34,8 @@ function start() {
     searchedItem.addEventListener("input", () => {
         updateList();
     })
-    showChartsBtn.addEventListener("click",() => {displayCharts()});
-    hideChartsBtn.addEventListener("click",() => {hideCharts()});
+    showChartsBtn.addEventListener("click",() => {displayCharts(showChartsBtn,hideChartsBtn)});
+    hideChartsBtn.addEventListener("click",() => {hideCharts(showChartsBtn,hideChartsBtn)});
 
 
 
@@ -53,11 +54,13 @@ async function renderSummary() {
     createStatsContent(stats.loaned, "loan-items-count",);
     loanProgressBar(stats);
     createStatsContent(overdueCount, "overdue-items-count");
+    doughnutCharts(stats);
 
 }
 async function updateMetrics() {
     const stats = await dataService.getStats();
     updateStats("total-items-count", "loan-items-count", stats.totalItems, stats.loaned,);
+    doughnutCharts(stats);
 
 }
 
@@ -223,26 +226,50 @@ function loanProgressBar(stats) {
     progressBar.max = stats.totalItems;
     progressBar.value = stats.loaned;
     displayLoanPercentage(progressBar.max,progressBar.value)
-    doughnutCharts(stats);
+    
 }
 function doughnutCharts(stats) {
     
+    const chartsIds = ["accessories-chart",
+    "cameras-chart",
+    "laptops-chart"];
+    
+    destroyCharts(chartsIds);
+
     const 
-    accessoriesChart = doughnut.accessoriesConfig.data.datasets[0],
-    camerasChart = doughnut.camerasConfig.data.datasets[0],
-    laptopsChart = doughnut.laptopsConfig.data.datasets[0];
+    accessories = doughnut.accessoriesConfig.data.datasets[0],
+    cameras = doughnut.camerasConfig.data.datasets[0],
+    laptops = doughnut.laptopsConfig.data.datasets[0];
     
+    const chartsConfigs = [doughnut.accessoriesConfig,doughnut.camerasConfig,doughnut.laptopsConfig]
+
+    accessories.data = [stats.loanedAccessories,stats.availableAccessories]
+    cameras.data = [stats.loanedCameras,stats.availableCameras]
+    laptops.data = [stats.loanedLaptops,stats.availableLaptops]
+    let i = 0;
+    chartsIds.forEach(id => {
+        const canvas = document.getElementById(id).getContext('2d');
+        new Chart(canvas,chartsConfigs[i]);
+        i++;
+    })
+
     
-    accessoriesChart.data = [stats.loanedAccessories,stats.availableAccessories]
-    camerasChart.data = [stats.loanedCameras,stats.availableCameras]
-    laptopsChart.data = [stats.loanedLaptops,stats.availableLaptops]
-    
-    const ctx = document.getElementById("accessories-chart").getContext('2d');
-    new Chart(ctx, doughnut.accessoriesConfig)
-    new Chart(document.getElementById("cameras-chart").getContext('2d'), doughnut.camerasConfig)
-    new Chart(document.getElementById("laptops-chart").getContext('2d'), doughnut.laptopsConfig)
-    console.log(stats)
 }
+function destroyCharts(chartsIds){
+    
+    chartsIds.forEach(id => {
+        const chart = Chart.getChart(id);
+        console.log(id)
+        console.log(chart)
+        if(chart){
+            chart.destroy();
+        }
+        
+    })
+    
+}
+
+
 function displayLoanPercentage(total, part) {
     const percentage = Math.round((part / total) * 100)
     console.log(part)
@@ -352,9 +379,13 @@ function findItem(selectedCategory,itemName,items){
     }
     return results;
 }
-function displayCharts(){
+function displayCharts(showBtn,hideBtn){
     document.getElementById("charts-section").id = "charts-section-visible";
+    hideBtn.style.display = "block";
+    showBtn.style.display = "none";
 }
-function hideCharts(){
+function hideCharts(showBtn,hideBtn){
     document.getElementById("charts-section-visible").id = "charts-section";
+    hideBtn.style.display = "none";
+    showBtn.style.display = "block";
 }

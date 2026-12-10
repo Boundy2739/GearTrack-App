@@ -303,3 +303,9 @@
     max-width: 200px;
     max-height: 200px;
 }
+#show-charts-visible{
+
+}
+#hide-charts{
+    display:none;
+}
