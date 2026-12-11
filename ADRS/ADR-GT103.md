@@ -2,7 +2,6 @@
 - Status: Accepted
 - Date: 09/12/2026
 
-
 ## Context
 The page currently renders the content using raw templates inserted in the innerHTML. This makes the page vulnerable to **XSS attacks**, a malicious user could insert a harmful html code or a script in the input fields provided by the loan request form and submit it. Once the form has been submitted, the malicious code would execute. This potentially allows a user to manipulate the equipment inventory, insert or remove images, redirect to other webpages and other exploits.
 
