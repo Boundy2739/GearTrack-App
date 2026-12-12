@@ -42,12 +42,13 @@ function start() {
 }
 
 /**
- * Render the equipment list into the page.
- * This loads all equipment items from localStorage via dataService,
- * then creates HTML cards for each item.
+ * This renders a panel with 3 cards which show, total items, number of loaned items and overdue loans
+ * The stats are retrieved from the local storage
+ * Then it renders a doughnut chart for each category of item, and displays the number of loaned and available items
  */
 
 async function renderSummary() {
+    
     const stats = await dataService.getStats();
     const overdueCount = document.querySelectorAll(".loan-card.overdue").length;
     createStatsContent(stats.totalItems, "total-items-count");
@@ -63,7 +64,11 @@ async function updateMetrics() {
     doughnutCharts(stats);
 
 }
-
+/**
+ * Render the equipment list into the page.
+ * This loads all equipment items from localStorage via dataService,
+ * then creates HTML cards for each item.
+ */
 async function renderEquipmentList() {
     const itemName = document.getElementById("search-bar").value.toLocaleLowerCase()
     const selectedFilter = document.getElementById("equipment-filter").value.toLocaleLowerCase()
@@ -127,7 +132,13 @@ async function renderActiveLoans() {
     })
 }
 
+/**
+ * This opens a form when a checkout button is clicked
+ * When the form is submitted, the data is then sent to the dataService
+ * While the form is open, a modal background will be also active
+ */
 function openBorrowForm(itemId) {
+    /*This clears any error message caused by the user trying to submit the form with input field or incorrect data*/
     removeFormErrorMsg();
     const modalForm = document.getElementById('modal-form');
     modalForm.id = 'modal-form-active';
@@ -137,7 +148,8 @@ function openBorrowForm(itemId) {
     const submitForm = async () => {
         const errorMessage = checkEmptyInputs();
         if (!errorMessage) {
-            await submitLoanForm(itemId);
+            await dataService.saveLoan(getLoanFormData(itemId));
+            closeBorrowForm(document.getElementById('modal-form-active'));
             renderActiveLoans()
             renderEquipmentList();
             updateMetrics();
@@ -160,11 +172,17 @@ async function submitLoanForm(itemId) {
     await dataService.saveLoan(getLoanFormData(itemId));
     closeBorrowForm(document.getElementById('modal-form-active'));
 }
+/**
+ * This closes the form, resets all the input field and remove the modal background
+ */
 function closeBorrowForm(form) {
     document.getElementById("loan-popup-form").reset()
     form.id = 'modal-form';
     removeFormErrorMsg();
 }
+/**
+ * This retrieves the user data from the form, save it in a object and then return it
+ */
 function getLoanFormData(itemId) {
     const formData =
     {
@@ -176,7 +194,12 @@ function getLoanFormData(itemId) {
     }
     return formData
 }
-
+/**
+ * This create a drop down list with the items categories as options
+ * The options are created dynamically by storing the name of the categories in a Set
+ * The Set is converted into an array
+ * For each value in the array an option element is created and added to the drop down list
+ */
 async function dropDownMenu() {
     const items = await dataService.getEquipment();
     let categories = new Set();
@@ -186,7 +209,10 @@ async function dropDownMenu() {
     const dropDownList = document.getElementById("equipment-filter");
     dropDownList.innerHTML += categories.map(category => `<option value="${category}">${category}</option>`).join('');
 }
-
+/**
+ * This removes a loan from the system by calling dataService.deleteLoan()
+ * After the operation the content of the page is updated
+ */
 async function returnItem(loanId) {
     await dataService.deleteLoan(loanId);
     renderActiveLoans();
@@ -205,13 +231,19 @@ function debounce(func, delay) {
         }, delay);
     };
 }
-
+/**
+ * 
+ */
 function createStatsContent(stat, elementId) {
     const element = document.getElementById(elementId);
     element.textContent = stat;
 
 
 }
+/**
+ * Updates the invetory statistics when a change happens
+ * Also updates the progress bar that displays the number of items available and loaned
+ */
 function updateStats(...args) {
     const progressBar = document.getElementById("loan-progress-bar");
     document.getElementById(args[0]).innerHTML = args[2];
@@ -221,6 +253,11 @@ function updateStats(...args) {
 
 
 }
+/**
+ * Sets values for the progress bar displayed in the currently loaned items card
+ * The current value represents the number of loans active, the max represents the total count of items in the inventory
+ * The percentage of the invetory usage is also displayed
+ */
 function loanProgressBar(stats) {
     const progressBar = document.getElementById('loan-progress-bar');
     progressBar.max = stats.totalItems;
@@ -228,6 +265,10 @@ function loanProgressBar(stats) {
     displayLoanPercentage(progressBar.max,progressBar.value)
     
 }
+/**
+ * Creates doughnut charts for each category, the data rendered will be based on the stats retrived from dataService
+ * The charts will be destoyed and recreated every time a change happens to the inventory
+ */
 function doughnutCharts(stats) {
     
     const chartsIds = ["accessories-chart",
@@ -255,6 +296,10 @@ function doughnutCharts(stats) {
 
     
 }
+/**
+ * Checks if there are active charts
+ * Destroys acitve charts before creating new ones when there is a change to the inventory
+ */
 function destroyCharts(chartsIds){
     
     chartsIds.forEach(id => {
@@ -278,6 +323,12 @@ function displayLoanPercentage(total, part) {
 
 }
 
+/**
+ * This highlights overdue loans
+ * Selects all the elements with the class loan-card
+ * For each loan, it compares the date of device with the of the current loan
+ * Adds an overdue class to loans that are past the date
+ */
 function overdueWarning() {
     const loanCards = document.querySelectorAll(".loan-card");
     const currentDate = new Date();
@@ -291,6 +342,11 @@ function overdueWarning() {
         }
     })
 }
+
+/**
+ * This check empty inputs
+ * If an input is empty it returns an error message to display on the form
+ */
 function checkEmptyInputs() {
     console.log("checking input")
     let error;
@@ -315,6 +371,9 @@ function checkEmptyInputs() {
     return error;
 
 }
+/**
+ * Displays the erro message
+ */
 function displayFormError(error) {
     removeFormErrorMsg();
     const errorDiv = document.createElement("div");
@@ -327,11 +386,21 @@ function displayFormError(error) {
 
 
 }
+/**
+ * Removes the error message
+ */
 function removeFormErrorMsg() {
     if (document.getElementById("form-error-div")) {
         document.getElementById("form-error-div").remove()
     }
 }
+/**
+ * Creates a card for each loan with sanitised content, by using textConten
+ * A container is creaetd with the class name loan-card
+ * A h4 element is created which will be used to display the name and the email of the borrower
+ * A paragrph element is created to display the return date
+ * The button is for marking the item as returned
+ */
 function sanitisedBorrowerCard(item, loan) {
 
     const card = document.createElement("div");
@@ -366,6 +435,11 @@ function sanitisedBorrowerCard(item, loan) {
     return card;
 
 }
+/**
+ * This searchs the items case-insensitive
+ * If a category was selected the function will filter out items that match the category selected
+ * If no category was chosen the function will only search based on the inserted in the search field
+ */
 function findItem(selectedCategory,itemName,items){
     let results;
     if (selectedCategory) {
@@ -379,12 +453,18 @@ function findItem(selectedCategory,itemName,items){
     }
     return results;
 }
+/**
+ * Displays charts
+ */
 function displayCharts(showBtn,hideBtn){
     const charts = document.querySelectorAll(".equipment-charts");
     charts.forEach(chart => {chart.style.display = "flex"});
     hideBtn.style.display = "flex";
     showBtn.style.display = "none";
 }
+/**
+ * Hides charts
+ */
 function hideCharts(showBtn,hideBtn){
     const charts = document.querySelectorAll(".equipment-charts");
     charts.forEach(chart => {chart.style.display = "none"});
