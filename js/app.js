@@ -11,7 +11,8 @@ import { doughnut } from './doughnutChart.js';
 window.addEventListener("DOMContentLoaded", start);
 
 /**
- * Render the equipment and loans.
+ * Render the equipment, loans and inventory stats.
+ * Adds event listeners for search bar, the drop down list and the button that dispalys the doughnut charts
  */
 
 function start() {

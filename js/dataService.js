@@ -126,7 +126,7 @@ export const dataService = {
             status: 'active',
             ...loanData
         };
-        
+
         console.log(newLoan)
         loans.push(newLoan);
         localStorage.setItem(STORAGE_KEYS.LOANS, JSON.stringify(loans));
@@ -141,7 +141,7 @@ export const dataService = {
         return newLoan;
     },
 
-    async deleteLoan(loanId){
+    async deleteLoan(loanId) {
         let loans = await this.getLoans();
         console.log(loans)
         const equipment = await this.getEquipment();
@@ -156,32 +156,46 @@ export const dataService = {
             localStorage.setItem(STORAGE_KEYS.EQUIPMENT, JSON.stringify(equipment));
         }
     },
-    
-    async getStats(){
+
+    async getStats() {
         const items = await this.getEquipment();
         const cameras = items.filter(item => item.category == 'Cameras');
         const laptops = items.filter(item => item.category == 'Laptops');
         const accessories = items.filter(item => item.category == 'Accessories');
-        
+
         const loanedItems = items.filter(i => i.status == 'loaned');
-        const loanedCameras= cameras.filter(i => i.status == 'loaned');
+        const loanedCameras = cameras.filter(i => i.status == 'loaned');
         const loanedLaptops = laptops.filter(i => i.status == 'loaned');
         const loanedAccessories = accessories.filter(i => i.status == 'loaned');
+        
 
         const stats = {
             totalItems: items.length,
-            loaned: loanedItems.length,
-            
-            availableAccessories: accessories.length - loanedAccessories.length,
+            loaned: items.filter(i => i.status == 'loaned').length,
+
+            /*availableAccessories: accessories.length - loanedAccessories.length,
             loanedAccessories: loanedAccessories.length,
-            
+
             availableCameras: cameras.length - loanedCameras.length,
             loanedCameras: loanedCameras.length,
-            
+
             availableLaptops: laptops.length - loanedLaptops.length,
-            loanedLaptops: loanedLaptops.length
-            
+            loanedLaptops: loanedLaptops.length*/
+
         }
+        let categories = new Set();
+        items.forEach(item => categories.add(item.category))
+        categories = Array.from(categories);
+        console.log(categories)
+        categories.forEach(category => {
+            let total, loaned;
+            total = items.filter(i => i.category == category).length;
+            loaned = items.filter(i => i.status == "loaned" && i.category == category).length;
+            stats["available" + category] = total;
+            stats["loaned" + category] = loaned;
+            console.log(stats);
+
+        })
         return stats;
 
     }
