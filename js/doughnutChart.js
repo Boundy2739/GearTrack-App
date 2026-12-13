@@ -8,7 +8,7 @@ const data = {
         
     ],
     datasets: [{
-        label: 'Accessories',
+        label: '',
         data: [],
         backgroundColor: [
             'rgb(255, 99, 132)' ,/*red*/
@@ -45,6 +45,10 @@ const camerasConfig = structuredClone(config);
 camerasConfig.options.plugins.title.text = "Cameras";
 laptopsConfig.options.plugins.title.text = "Laptops";
 accessoriesConfig.options.plugins.title.text = "Accessories";
+
+camerasConfig.data.datasets[0].label = "Cameras";
+laptopsConfig.data.datasets[0].label = "Laptops";
+accessoriesConfig.data.datasets[0].label = "Accessories";
 
 
 
