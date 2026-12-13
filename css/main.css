@@ -1,4 +1,3 @@
-
 :root {
     --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --bg-color: #f4f6f8;
@@ -54,8 +53,8 @@ body {
     margin: 0 auto;
     display: grid;
     grid-template-areas: "metrics metrics"
-                         "chart-panel chart-panel"
-                         "equipments loans";
+        "chart-panel chart-panel"
+        "equipments loans";
     grid-template-columns: 1fr;
     gap: 24px;
 }
@@ -73,11 +72,12 @@ body {
     box-shadow: var(--shadow-sm);
     border: 1px solid var(--border-color);
     grid-area: metrics;
-    display:grid;
+    display: grid;
     grid-template-areas: "heading heading heading"
-                         "total-items loaned overdue";
-    gap:20px;
+        "total-items loaned overdue";
+    gap: 20px;
 }
+
 .equipment-panel {
     background-color: var(--card-bg);
     border-radius: var(--radius);
@@ -85,7 +85,12 @@ body {
     box-shadow: var(--shadow-sm);
     border: 1px solid var(--border-color);
     grid-area: equipments;
+    display:grid;
+    grid-template-areas: "heading-searchbar"
+    "equipment-list";
+    grid-template-columns: 1fr;
 }
+
 
 .loan-panel {
     background-color: var(--card-bg);
@@ -102,20 +107,44 @@ body {
     padding-bottom: 8px;
     border-bottom: 2px solid var(--bg-color);
 }
-#charts-section{
+
+#charts-section {
     display: none;
-    
-    }
-#charts-section{
+
+}
+
+#charts-section {
     display: grid;
     grid-template-areas: "buttons buttons"
-                         "charts charts";
-    grid-area:chart-panel;
+        "charts charts";
+    grid-area: chart-panel;
     background-color: var(--card-bg);
     border-radius: var(--radius);
     padding: 20px;
     box-shadow: var(--shadow-sm);
     border: 1px solid var(--border-color);
+
+
+}
+
+@media (max-width: 600px) {
     
-    
+    .dashboard {
+        grid-template-areas: "metrics"
+            "chart-panel"
+            "equipments"
+            "loans";
+        grid-template-columns: 1fr;
     }
+    .analytics-panel{
+        max-width:320px;
+        grid-template-areas: "heading"
+        "total-items" "loaned" "overdue";
+        grid-template-columns: 1fr;
+    }
+    #charts-section{
+        max-width: 320px;
+    }
+    
+    
+}

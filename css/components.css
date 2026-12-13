@@ -27,6 +27,7 @@
 
 /* Item Lists */
 .item-list {
+    grid-area: equipment-list;
     list-style: none;
     display: flex;
     flex-direction: column;
@@ -344,4 +345,25 @@
 }
 #hide-charts{
     display:none;
+}
+
+
+@media (max-width: 600px) {
+    .equipment-charts {
+        display:grid;
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .equipment-charts canvas {
+        max-width: 100px;
+        max-height: 100px;
+    }
+    .item-list {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+    #search-bar {
+        margin-bottom: 10px;
+    }
+    
 }

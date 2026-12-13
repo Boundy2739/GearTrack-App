@@ -18,8 +18,8 @@ window.addEventListener("DOMContentLoaded", start);
 function start() {
     const searchedItem = document.getElementById("search-bar");
     const selectedFilter = document.getElementById("equipment-filter");
-    
-    
+
+
     dropDownMenu();
     renderActiveLoans();
     renderSummary();
@@ -35,8 +35,8 @@ function start() {
     searchedItem.addEventListener("input", () => {
         updateList();
     })
-    showChartsBtn.addEventListener("click",() => {displayCharts(showChartsBtn,hideChartsBtn)});
-    hideChartsBtn.addEventListener("click",() => {hideCharts(showChartsBtn,hideChartsBtn)});
+    showChartsBtn.addEventListener("click", () => { displayCharts(showChartsBtn, hideChartsBtn) });
+    hideChartsBtn.addEventListener("click", () => { hideCharts(showChartsBtn, hideChartsBtn) });
 
 
 
@@ -49,7 +49,7 @@ function start() {
  */
 
 async function renderSummary() {
-    
+
     const stats = await dataService.getStats();
     const overdueCount = document.querySelectorAll(".loan-card.overdue").length;
     createStatsContent(stats.totalItems, "total-items-count");
@@ -75,8 +75,8 @@ async function renderEquipmentList() {
     const selectedFilter = document.getElementById("equipment-filter").value.toLocaleLowerCase()
     const container = document.getElementById('equipment-list');
     const items = await dataService.getEquipment();
-    
-    let filteredItems = findItem(selectedFilter,itemName,items);
+
+    let filteredItems = findItem(selectedFilter, itemName, items);
     if (filteredItems.length == 0) {
         container.innerHTML = `<p class="no-items">Couldn't find any results for <strong>"${itemName}"</strong></p>`;
 
@@ -263,56 +263,56 @@ function loanProgressBar(stats) {
     const progressBar = document.getElementById('loan-progress-bar');
     progressBar.max = stats.totalItems;
     progressBar.value = stats.loaned;
-    displayLoanPercentage(progressBar.max,progressBar.value)
-    
+    displayLoanPercentage(progressBar.max, progressBar.value)
+
 }
 /**
  * Creates doughnut charts for each category, the data rendered will be based on the stats retrived from dataService
  * The charts will be destoyed and recreated every time a change happens to the inventory
  */
 function doughnutCharts(stats) {
-    
+
     const chartsIds = ["accessories-chart",
-    "cameras-chart",
-    "laptops-chart"];
-    
+        "cameras-chart",
+        "laptops-chart"];
+
     destroyCharts(chartsIds);
 
-    const 
-    accessories = doughnut.accessoriesConfig.data.datasets[0],
-    cameras = doughnut.camerasConfig.data.datasets[0],
-    laptops = doughnut.laptopsConfig.data.datasets[0];
-    
-    const chartsConfigs = [doughnut.accessoriesConfig,doughnut.camerasConfig,doughnut.laptopsConfig]
+    const
+        accessories = doughnut.accessoriesConfig.data.datasets[0],
+        cameras = doughnut.camerasConfig.data.datasets[0],
+        laptops = doughnut.laptopsConfig.data.datasets[0];
 
-    accessories.data = [stats.loanedAccessories,stats.availableAccessories]
-    cameras.data = [stats.loanedCameras,stats.availableCameras]
-    laptops.data = [stats.loanedLaptops,stats.availableLaptops]
+    const chartsConfigs = [doughnut.accessoriesConfig, doughnut.camerasConfig, doughnut.laptopsConfig]
+
+    accessories.data = [stats.loanedAccessories, stats.availableAccessories]
+    cameras.data = [stats.loanedCameras, stats.availableCameras]
+    laptops.data = [stats.loanedLaptops, stats.availableLaptops]
     let i = 0;
     chartsIds.forEach(id => {
         const canvas = document.getElementById(id).getContext('2d');
-        new Chart(canvas,chartsConfigs[i]);
+        new Chart(canvas, chartsConfigs[i]);
         i++;
     })
 
-    
+
 }
 /**
  * Checks if there are active charts
  * Destroys acitve charts before creating new ones when there is a change to the inventory
  */
-function destroyCharts(chartsIds){
-    
+function destroyCharts(chartsIds) {
+
     chartsIds.forEach(id => {
         const chart = Chart.getChart(id);
         console.log(id)
         console.log(chart)
-        if(chart){
+        if (chart) {
             chart.destroy();
         }
-        
+
     })
-    
+
 }
 
 
@@ -406,34 +406,45 @@ function sanitisedBorrowerCard(item, loan) {
 
     const card = document.createElement("div");
     card.className = "loan-card";
-    const loanHeading = document.createElement("h4");
+    const loanHeading = document.createElement("h3");
 
     const returnBtn = document.createElement("button");
     returnBtn.className = "return-btn";
     returnBtn.id = loan.id;
     returnBtn.textContent = "Return";
+    
+    const loanDetails = {
+        "Borrower: ": loan.borrowerName + " (" + loan.borrowerEmail + ")",
+        "Due date: ": loan.dueDate
 
-    const p1 = document.createElement("p");
-    const strong1 = document.createElement("strong");
-    strong1.textContent = "Borrower :"
-    p1.append(strong1);
-    p1.textContent += `${loan.borrowerName} (${loan.borrowerEmail})`;
-
-    const p2 = document.createElement("p");
-    const strong2 = document.createElement("strong");
-    strong2.textContent = "Due date :"
-    p2.append(strong2);
-    p2.textContent += loan.dueDate;
-
-
+    }
+    console.log(Object.entries(loanDetails).length);
     loanHeading.textContent = item ? item.name : 'Unknown Equipment';
 
 
     card.appendChild(loanHeading);
-    card.appendChild(p1);
-    card.appendChild(p2);
+    loanBorrowerDetails(card,loanDetails);
     card.appendChild(returnBtn);
     return card;
+
+}
+function loanBorrowerDetails(container,details) {
+    
+    Object.entries(details).forEach(([key,value]) => {
+        const paragraph = document.createElement("p");
+        const boldLabel = document.createElement("strong");
+        const textNode = document.createTextNode(value);
+        boldLabel.textContent = key;
+        paragraph.append(boldLabel);
+        paragraph.append(textNode);
+        container.appendChild(paragraph)
+
+    })
+
+
+
+
+    
 
 }
 /**
@@ -441,11 +452,11 @@ function sanitisedBorrowerCard(item, loan) {
  * If a category was selected the function will filter out items that match the category selected
  * If no category was chosen the function will only search based on the inserted in the search field
  */
-function findItem(selectedCategory,itemName,items){
+function findItem(selectedCategory, itemName, items) {
     let results;
     if (selectedCategory) {
         results = items.filter(item => item.category.toLocaleLowerCase() == selectedCategory && item.name.toLocaleLowerCase().includes(itemName));
-        
+
 
     }
     else {
@@ -457,18 +468,21 @@ function findItem(selectedCategory,itemName,items){
 /**
  * Displays charts
  */
-function displayCharts(showBtn,hideBtn){
+function displayCharts(showBtn, hideBtn) {
     const charts = document.querySelectorAll(".equipment-charts");
-    charts.forEach(chart => {chart.style.display = "flex"});
+    charts.forEach(chart => { 
+        chart.style.display = window.matchMedia("(max-width: 600px)").matches ? "grid" : "flex";
+    }
+    );
     hideBtn.style.display = "flex";
     showBtn.style.display = "none";
 }
 /**
  * Hides charts
  */
-function hideCharts(showBtn,hideBtn){
+function hideCharts(showBtn, hideBtn) {
     const charts = document.querySelectorAll(".equipment-charts");
-    charts.forEach(chart => {chart.style.display = "none"});
+    charts.forEach(chart => { chart.style.display = "none" });
     hideBtn.style.display = "none";
     showBtn.style.display = "flex";
 }
