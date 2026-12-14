@@ -63,6 +63,7 @@ async function updateMetrics() {
     const stats = await dataService.getStats();
     updateStats("total-items-count", "loan-items-count", stats.totalItems, stats.loaned,);
     doughnutCharts(stats);
+    loanProgressBar(stats);
 
 }
 /**
@@ -141,7 +142,7 @@ function openBorrowForm(itemId) {
     const submitLoanBtn = document.getElementById('submit-loan-request');
 
     const submitForm = async () => {
-        const errorMessage = checkEmptyInputs();
+        const errorMessage = validateFormInputs();
         if (!errorMessage) {
             await dataService.saveLoan(getLoanFormData(itemId));
             closeBorrowForm(document.getElementById('modal-form-active'));
@@ -518,4 +519,27 @@ function hideCharts(showBtn, hideBtn) {
     charts.forEach(chart => { chart.style.display = "none" });
     hideBtn.style.display = "none";
     showBtn.style.display = "flex";
+}
+function validateFormInputs(){
+    let error;
+    const fname = document.getElementById("fname")
+    fname.value = fname.value.replace(/[0-9]/g, '');
+    const lname = document.getElementById("lname")
+    lname.value = lname.value.replace(/[0-9]/g, '');
+    const email = document.getElementById("email-input");
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
+    if(!emailRegex.test(email.value)){
+        
+        error = "invalid email"
+    }
+    const date = document.getElementById("date-input");
+    if (!dateRegex.test(date.value)) {
+        error =  "invalid date";
+    }
+    console.log(email.value);
+    console.log(fname.value);
+    console.log(lname.value);
+    console.log(date.value);
+    return error;
 }
