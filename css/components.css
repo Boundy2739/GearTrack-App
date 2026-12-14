@@ -155,7 +155,8 @@
 #loan-popup-form {
     width: 400px;
     display: grid;
-    grid-template-areas: "error-message"
+    grid-template-areas: "heading"
+    "error-message"
         "inputs"
         "buttons";
 
@@ -169,9 +170,12 @@
 
 .form-inputs {
     grid-area: inputs;
+    
 
 }
-
+#loan-form-title{
+    grid-area: heading;
+}
 .error-message {
     display: flex;
     justify-content: center;
@@ -350,7 +354,7 @@
 
 @media (max-width: 600px) {
     .equipment-charts {
-        display:grid;
+        display:none;
         grid-template-columns: 1fr 1fr;
     }
     
@@ -366,4 +370,16 @@
         margin-bottom: 10px;
     }
     
+    #loan-popup-form{
+        max-width:320px;
+    }
+    .form-inputs {
+        grid-area: inputs;
+        max-width: 85%;
+        
+    
+    }
+    .form-buttons {
+        max-width: 85%;
+    }
 }

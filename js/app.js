@@ -74,6 +74,7 @@ async function renderEquipmentList() {
     const itemName = document.getElementById("search-bar").value.toLocaleLowerCase()
     const selectedFilter = document.getElementById("equipment-filter").value.toLocaleLowerCase()
     const container = document.getElementById('equipment-list');
+    container.innerHTML = ``;
     const items = await dataService.getEquipment();
 
     let filteredItems = findItem(selectedFilter, itemName, items);
@@ -82,15 +83,8 @@ async function renderEquipmentList() {
 
     }
     else {
-        container.innerHTML = filteredItems.map(item => `
-    <li class="equipment-card status-${item.status}">
-        <h3>${item.name}</h3>
-        <span class="badge">${item.category}</span>
-        <p>Status: <strong>${item.status}</strong></p>
-        ${item.status === 'available' ? `<button class="borrow-btn" id="${item.id}">Checkout</button>` : ''}
-        
-        
-    </li>`,).join('');
+        console.log(filteredItems);
+        filteredItems.map(item => container.append(sanitisedEquipmentCard(item)));
         const borrowBtns = document.querySelectorAll('.borrow-btn');
 
         borrowBtns.forEach(button => {
@@ -117,7 +111,7 @@ async function renderActiveLoans() {
         return;
     }
 
-    const content = loans.map(loan => {
+    loans.map(loan => {
         const item = equipment.find(e => e.id === loan.equipmentId);
         container.append(sanitisedBorrowerCard(item, loan));
 
@@ -395,6 +389,45 @@ function removeFormErrorMsg() {
         document.getElementById("form-error-div").remove()
     }
 }
+function sanitisedEquipmentCard(item) {
+    const listItem = document.createElement("li");
+    listItem.className = `equipment-card status-${item.status}`;
+
+    const equipmentHeading = document.createElement("h3");
+    equipmentHeading.textContent = item.name;
+
+    const checkoutBtn = document.createElement("button");
+    checkoutBtn.className = "borrow-btn" + " " + "status" + item.status;
+    checkoutBtn.id = item.id;
+    checkoutBtn.textContent = "Checkout";
+
+    const category = document.createElement("span");
+    category.textContent = item.category;
+
+    const itemStatus = document.createElement("strong")
+    const statusP = document.createElement("p");
+    itemStatus.textContent = item.status;
+    statusP.append("Status: ");
+    statusP.append(itemStatus);
+
+
+    /*container.innerHTML = filteredItems.map(item => `
+    <li class="equipment-card status-${item.status}">
+        <h3>${item.name}</h3>
+        <span class="badge">${item.category}</span>
+        <p>Status: <strong>${item.status}</strong></p>
+        ${item.status === 'available' ? `<button class="borrow-btn" id="${item.id}">Checkout</button>` : ''}
+        
+        
+    </li>`*/
+    listItem.appendChild(equipmentHeading);
+    listItem.appendChild(category);
+    listItem.appendChild(statusP)
+    if (item.status === "available") {
+        listItem.appendChild(checkoutBtn);
+    }
+    return listItem;
+}
 /**
  * Creates a card for each loan with sanitised content, by using textConten
  * A container is creaetd with the class name loan-card
@@ -404,7 +437,7 @@ function removeFormErrorMsg() {
  */
 function sanitisedBorrowerCard(item, loan) {
 
-    const card = document.createElement("div");
+    const card = document.createElement("li");
     card.className = "loan-card";
     const loanHeading = document.createElement("h3");
 
@@ -412,7 +445,7 @@ function sanitisedBorrowerCard(item, loan) {
     returnBtn.className = "return-btn";
     returnBtn.id = loan.id;
     returnBtn.textContent = "Return";
-    
+
     const loanDetails = {
         "Borrower: ": loan.borrowerName + " (" + loan.borrowerEmail + ")",
         "Due date: ": loan.dueDate
@@ -423,28 +456,28 @@ function sanitisedBorrowerCard(item, loan) {
 
 
     card.appendChild(loanHeading);
-    loanBorrowerDetails(card,loanDetails);
+    loanBorrowerDetails(card, loanDetails);
     card.appendChild(returnBtn);
     return card;
 
 }
-function loanBorrowerDetails(container,details) {
-    
-    Object.entries(details).forEach(([key,value]) => {
+function loanBorrowerDetails(container, details) {
+
+    Object.entries(details).forEach(([key, value]) => {
         const paragraph = document.createElement("p");
         const boldLabel = document.createElement("strong");
         const textNode = document.createTextNode(value);
         boldLabel.textContent = key;
         paragraph.append(boldLabel);
         paragraph.append(textNode);
-        container.appendChild(paragraph)
+        container.append(paragraph)
 
     })
 
 
 
 
-    
+
 
 }
 /**
@@ -470,7 +503,7 @@ function findItem(selectedCategory, itemName, items) {
  */
 function displayCharts(showBtn, hideBtn) {
     const charts = document.querySelectorAll(".equipment-charts");
-    charts.forEach(chart => { 
+    charts.forEach(chart => {
         chart.style.display = window.matchMedia("(max-width: 600px)").matches ? "grid" : "flex";
     }
     );
