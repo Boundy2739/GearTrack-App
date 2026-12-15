@@ -127,7 +127,7 @@ export const dataService = {
             ...loanData
         };
 
-        console.log(newLoan)
+        
         loans.push(newLoan);
         localStorage.setItem(STORAGE_KEYS.LOANS, JSON.stringify(loans));
 
@@ -141,20 +141,35 @@ export const dataService = {
         return newLoan;
     },
 
-    async deleteLoan(loanId) {
+    async deleteLoan(loanIds) {
         let loans = await this.getLoans();
-        console.log(loans)
+        
         const equipment = await this.getEquipment();
-        const newLoans = loans.filter(loan => loan.id !== loanId)
-        const loanToRemove = loans.find(loan => loan.id === loanId);
+        console.log("something")
+        console.log(loans);
+        const newLoans = loans.filter(loan => !loanIds.includes(loan.id))
+        console.log("Not selected")
+        console.log(newLoans);
+        const loansToRemove = loans.filter(loan => loanIds.includes(loan.id));
+        console.log("Selected")
+        console.log(loansToRemove);
         loans = newLoans;
         localStorage.setItem(STORAGE_KEYS.LOANS, JSON.stringify(loans));
+        /*const loanToRemove = loans.find(loan => loan.id === loanId);
+        
+        
         const item = equipment.find(e => e.id === loanToRemove.equipmentId);
-        console.log(item)
+        
         if (item) {
             item.status = 'available';
             localStorage.setItem(STORAGE_KEYS.EQUIPMENT, JSON.stringify(equipment));
-        }
+        }*/
+        let item;
+        loansToRemove.forEach(loan => {
+            item = equipment.find(e => e.id === loan.equipmentId)
+            item.status = 'available';
+            localStorage.setItem(STORAGE_KEYS.EQUIPMENT, JSON.stringify(equipment));
+        })
     },
 
     async getStats() {

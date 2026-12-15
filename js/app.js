@@ -84,7 +84,7 @@ async function renderEquipmentList() {
 
     }
     else {
-        console.log(filteredItems);
+        
         filteredItems.map(item => container.append(sanitisedEquipmentCard(item)));
         const borrowBtns = document.querySelectorAll('.borrow-btn');
 
@@ -119,13 +119,34 @@ async function renderActiveLoans() {
     }).join('');
 
     overdueWarning(document.querySelectorAll(".loan-card"));
+    const returnBtn = document.getElementById("return-btn");
+    let i = 0;
+    let j = 0;
+    const selectedLoans = [];
+    returnBtn.addEventListener("click", ()=>{
+        const loanCheckboxes = document.querySelectorAll(".loan-checkbox");
+        loanCheckboxes.forEach(checkBox => {
+            if(checkBox.checked){
+                
+                selectedLoans.push(checkBox.id);
+            }
+            console.log(selectedLoans);
+            
+        })
+        if (selectedLoans.length > 0){
+            returnItem(selectedLoans);
+        }
 
-    const returnBtns = document.querySelectorAll(".loan-checkbox");
-    returnBtns.forEach(button => {
+    })
+    
+    
+    
+    const loanCheckboxes = document.querySelectorAll(".loan-checkbox");
+    /*loanCheckboxes.forEach(button => {
         button.addEventListener("click", () => {
             returnItem(button.id);
         })
-    })
+    })*/
 }
 
 /**
@@ -209,8 +230,8 @@ async function dropDownMenu() {
  * This removes a loan from the system by calling dataService.deleteLoan()
  * After the operation the content of the page is updated
  */
-async function returnItem(loanId) {
-    await dataService.deleteLoan(loanId);
+async function returnItem(loanIds) {
+    await dataService.deleteLoan(loanIds);
     renderActiveLoans();
     renderEquipmentList();
     updateMetrics();
@@ -300,8 +321,6 @@ function destroyCharts(chartsIds) {
 
     chartsIds.forEach(id => {
         const chart = Chart.getChart(id);
-        console.log(id)
-        console.log(chart)
         if (chart) {
             chart.destroy();
         }
@@ -313,7 +332,6 @@ function destroyCharts(chartsIds) {
 
 function displayLoanPercentage(total, part) {
     const percentage = Math.round((part / total) * 100)
-    console.log(part)
     const textNode = document.createTextNode(`${percentage}%`)
     document.getElementById("percentage").textContent = textNode.textContent;
 
@@ -331,7 +349,6 @@ function overdueWarning() {
 
     let loanDate = '';
     loanCards.forEach(loan => {
-        console.log(loan.children[2].textContent);
         loanDate = new Date(loan.children[2].textContent.split(':')[1].trim());
         if (loanDate < currentDate) {
             loan.classList.add("overdue")
@@ -433,7 +450,7 @@ function sanitisedBorrowerCard(item, loan) {
         "Due date: ": loan.dueDate
 
     }
-    console.log(Object.entries(loanDetails).length);
+    
     loanHeading.textContent = item ? item.name : 'Unknown Equipment';
 
 
