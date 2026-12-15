@@ -80,6 +80,15 @@
 }
 
 /* Loan Cards */
+#loan-list-header{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+    
+
+
 .loan-card {
     padding: 14px 18px;
     border-radius: var(--radius);
@@ -137,7 +146,8 @@
     background-color: #4a5568;
 }
 
-.return-btn {
+#return-btn {
+    grid-area: return-btn;
     display: inline-block;
     padding: 8px 16px;
     font-size: 0.875rem;

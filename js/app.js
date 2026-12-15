@@ -120,7 +120,7 @@ async function renderActiveLoans() {
 
     overdueWarning(document.querySelectorAll(".loan-card"));
 
-    const returnBtns = document.querySelectorAll(".return-btn");
+    const returnBtns = document.querySelectorAll(".loan-checkbox");
     returnBtns.forEach(button => {
         button.addEventListener("click", () => {
             returnItem(button.id);
@@ -339,34 +339,7 @@ function overdueWarning() {
     })
 }
 
-/**
- * This check empty inputs
- * If an input is empty it returns an error message to display on the form
- */
-function checkEmptyInputs() {
-    console.log("checking input")
-    let error;
-    const fname = document.getElementById("fname");
-    const lname = document.getElementById("lname");
-    const date = document.getElementById("date-input");
-    const email = document.getElementById("email-input");
-    if (!fname || !fname.value.trim()) {
-        error = "Insert your name";
-    }
-    else if (!lname || !lname.value.trim()) {
-        error = "Insert your surname";
-    }
-    else if (!date || !date.value.trim()) {
-        error = "Insert the return date";
-    }
-    else if (!email || !email.value.trim()) {
 
-        error = "Insert your email";
-    }
-
-    return error;
-
-}
 /**
  * Displays the erro message
  */
@@ -442,10 +415,18 @@ function sanitisedBorrowerCard(item, loan) {
     card.className = "loan-card";
     const loanHeading = document.createElement("h3");
 
-    const returnBtn = document.createElement("button");
+    /*const returnBtn = document.createElement("button");
     returnBtn.className = "return-btn";
     returnBtn.id = loan.id;
-    returnBtn.textContent = "Return";
+    returnBtn.textContent = "Return";*/
+
+    const checkBox = document.createElement("input");
+    const checkBoxLabel = document.createElement("label");
+    checkBox.type = "checkbox";
+    checkBox.id = loan.id;
+    checkBox.className = "loan-checkbox";
+    checkBoxLabel.textContent = "Select for return ";
+    checkBoxLabel.htmlFor = checkBox.id;
 
     const loanDetails = {
         "Borrower: ": loan.borrowerName + " (" + loan.borrowerEmail + ")",
@@ -458,7 +439,8 @@ function sanitisedBorrowerCard(item, loan) {
 
     card.appendChild(loanHeading);
     loanBorrowerDetails(card, loanDetails);
-    card.appendChild(returnBtn);
+    card.appendChild(checkBoxLabel);
+    card.appendChild(checkBox);
     return card;
 
 }
@@ -520,6 +502,11 @@ function hideCharts(showBtn, hideBtn) {
     hideBtn.style.display = "none";
     showBtn.style.display = "flex";
 }
+
+/**
+ * This check empty inputs
+ * If an input is empty it returns an error message to display on the form
+ */
 function validateFormInputs(){
     let error;
     const fname = document.getElementById("fname")
@@ -529,17 +516,29 @@ function validateFormInputs(){
     const email = document.getElementById("email-input");
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
+    const date = document.getElementById("date-input");
     if(!emailRegex.test(email.value)){
         
         error = "invalid email"
     }
-    const date = document.getElementById("date-input");
+    
     if (!dateRegex.test(date.value)) {
         error =  "invalid date";
     }
-    console.log(email.value);
-    console.log(fname.value);
-    console.log(lname.value);
-    console.log(date.value);
+
+    if (!fname || !fname.value.trim()) {
+        error = "Insert your name";
+    }
+    else if (!lname || !lname.value.trim()) {
+        error = "Insert your surname";
+    }
+    else if (!date || !date.value.trim()) {
+        error = "Insert a date";
+    }
+    else if (!email || !email.value.trim()) {
+
+        error = "Insert your email";
+    }
+
     return error;
 }
