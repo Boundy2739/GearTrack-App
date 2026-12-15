@@ -41,6 +41,16 @@ function start() {
 
 
 }
+function debounce(func, delay) {
+
+    let timeout;
+    return function (...args) {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => {
+            func.apply(this, args);
+        }, delay);
+    };
+}
 
 /**
  * This renders a panel with 3 cards which show, total items, number of loaned items and overdue loans
@@ -84,7 +94,7 @@ async function renderEquipmentList() {
 
     }
     else {
-        
+
         filteredItems.map(item => container.append(sanitisedEquipmentCard(item)));
         const borrowBtns = document.querySelectorAll('.borrow-btn');
 
@@ -120,33 +130,19 @@ async function renderActiveLoans() {
 
     overdueWarning(document.querySelectorAll(".loan-card"));
     const returnBtn = document.getElementById("return-btn");
-    let i = 0;
-    let j = 0;
     const selectedLoans = [];
-    returnBtn.addEventListener("click", ()=>{
+    returnBtn.addEventListener("click", () => {
         const loanCheckboxes = document.querySelectorAll(".loan-checkbox");
         loanCheckboxes.forEach(checkBox => {
-            if(checkBox.checked){
-                
+            if (checkBox.checked) {
                 selectedLoans.push(checkBox.id);
             }
-            console.log(selectedLoans);
-            
         })
-        if (selectedLoans.length > 0){
+        if (selectedLoans.length > 0) {
             returnItem(selectedLoans);
         }
 
     })
-    
-    
-    
-    const loanCheckboxes = document.querySelectorAll(".loan-checkbox");
-    /*loanCheckboxes.forEach(button => {
-        button.addEventListener("click", () => {
-            returnItem(button.id);
-        })
-    })*/
 }
 
 /**
@@ -238,16 +234,7 @@ async function returnItem(loanIds) {
 }
 
 
-function debounce(func, delay) {
 
-    let timeout;
-    return function (...args) {
-        clearTimeout(timeout);
-        timeout = setTimeout(() => {
-            func.apply(this, args);
-        }, delay);
-    };
-}
 /**
  * 
  */
@@ -450,7 +437,7 @@ function sanitisedBorrowerCard(item, loan) {
         "Due date: ": loan.dueDate
 
     }
-    
+
     loanHeading.textContent = item ? item.name : 'Unknown Equipment';
 
 
@@ -524,7 +511,7 @@ function hideCharts(showBtn, hideBtn) {
  * This check empty inputs
  * If an input is empty it returns an error message to display on the form
  */
-function validateFormInputs(){
+function validateFormInputs() {
     let error;
     const fname = document.getElementById("fname")
     fname.value = fname.value.replace(/[0-9]/g, '');
@@ -534,13 +521,13 @@ function validateFormInputs(){
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
     const date = document.getElementById("date-input");
-    if(!emailRegex.test(email.value)){
-        
+    if (!emailRegex.test(email.value)) {
+
         error = "invalid email"
     }
-    
+
     if (!dateRegex.test(date.value)) {
-        error =  "invalid date";
+        error = "invalid date";
     }
 
     if (!fname || !fname.value.trim()) {
