@@ -1,3 +1,8 @@
+import  {dataService}   from './dataService.js';
+import {searchItems} from './paths.js';
+import {loanForm} from './paths.js';
+import { removeLoan } from './paths.js';
+
 async function renderEquipmentList() {
     const itemName = document.getElementById("search-bar").value.toLocaleLowerCase()
     const selectedFilter = document.getElementById("equipment-filter").value.toLocaleLowerCase()
@@ -5,7 +10,7 @@ async function renderEquipmentList() {
     container.innerHTML = ``;
     const items = await dataService.getEquipment();
 
-    let filteredItems = findItem(selectedFilter, itemName, items);
+    let filteredItems = searchItems.findItem(selectedFilter, itemName, items);
     if (filteredItems.length == 0) {
         container.innerHTML = `<p class="no-items">Couldn't find any results for <strong>"${itemName}"</strong></p>`;
 
@@ -17,7 +22,7 @@ async function renderEquipmentList() {
 
         borrowBtns.forEach(button => {
             button.addEventListener("click", () => {
-                openBorrowForm(button.id,)
+                loanForm.openBorrowForm(button.id,)
 
             });
         });
@@ -59,7 +64,7 @@ async function renderActiveLoans() {
             
         })
         if (selectedLoans.length > 0){
-            returnItem(selectedLoans);
+            removeLoan.returnItem(selectedLoans);
         }
 
     })
@@ -177,3 +182,5 @@ function overdueWarning() {
         }
     })
 }
+
+export{renderEquipmentList,renderActiveLoans};

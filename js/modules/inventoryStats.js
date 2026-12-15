@@ -1,18 +1,21 @@
+import { dataService } from "./dataService.js";
+import { chartsHandler } from "./paths.js";
 async function renderSummary() {
 
     const stats = await dataService.getStats();
     const overdueCount = document.querySelectorAll(".loan-card.overdue").length;
+    console.log(overdueCount);
     createStatsContent(stats.totalItems, "total-items-count");
     createStatsContent(stats.loaned, "loan-items-count",);
     loanProgressBar(stats);
     createStatsContent(overdueCount, "overdue-items-count");
-    doughnutCharts(stats);
+    chartsHandler.doughnutCharts(stats);
 
 }
-async function updateMetrics() {
+async function updateMetricsPanel() {
     const stats = await dataService.getStats();
     updateStats("total-items-count", "loan-items-count", stats.totalItems, stats.loaned,);
-    doughnutCharts(stats);
+    chartsHandler.doughnutCharts(stats);
     loanProgressBar(stats);
 
 }
@@ -53,3 +56,4 @@ function displayLoanPercentage(total, part) {
     document.getElementById("percentage").textContent = textNode.textContent;
 
 }
+export {renderSummary,updateMetricsPanel}

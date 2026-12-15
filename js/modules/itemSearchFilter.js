@@ -1,3 +1,4 @@
+import { dataService } from "./dataService.js";
 function findItem(selectedCategory, itemName, items) {
     let results;
     if (selectedCategory) {
@@ -11,3 +12,13 @@ function findItem(selectedCategory, itemName, items) {
     }
     return results;
 }
+async function dropDownMenu() {
+    const items = await dataService.getEquipment();
+    let categories = new Set();
+    items.forEach(item => categories.add(item.category))
+    categories = Array.from(categories);
+
+    const dropDownList = document.getElementById("equipment-filter");
+    dropDownList.innerHTML += categories.map(category => `<option value="${category}">${category}</option>`).join('');
+}
+export{findItem,dropDownMenu};

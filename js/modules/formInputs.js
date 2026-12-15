@@ -1,4 +1,5 @@
-function displayFormError(error) {
+
+export function displayFormError(error) {
     removeFormErrorMsg();
     const errorDiv = document.createElement("div");
     errorDiv.id = "form-error-div";
@@ -13,12 +14,12 @@ function displayFormError(error) {
 /**
  * Removes the error message
  */
-function removeFormErrorMsg() {
+export function removeFormErrorMsg() {
     if (document.getElementById("form-error-div")) {
         document.getElementById("form-error-div").remove()
     }
 }
-function validateFormInputs(){
+export function validateFormInputs(){
     let error;
     const fname = document.getElementById("fname")
     fname.value = fname.value.replace(/[0-9]/g, '');

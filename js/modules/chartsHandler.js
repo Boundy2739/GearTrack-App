@@ -1,3 +1,5 @@
+import Chart from 'chart.js/auto';
+import { doughnut } from './doughnutChart.js';
 function displayCharts(showBtn, hideBtn) {
     const charts = document.querySelectorAll(".equipment-charts");
     charts.forEach(chart => {
@@ -58,3 +60,5 @@ function destroyCharts(chartsIds) {
     })
 
 }
+
+export {displayCharts,hideCharts,doughnutCharts,destroyCharts}
