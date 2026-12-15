@@ -4,7 +4,7 @@
  * @module app
  */
 
-import * as modules from './modules/paths.js';
+import {searchItems,renderLists,inventoryStats,chartsHandler} from './modules/paths.js';
 
 window.addEventListener("DOMContentLoaded", start);
 
@@ -18,13 +18,13 @@ async function start() {
     const selectedFilter = document.getElementById("equipment-filter");
 
 
-    await modules.searchItems.dropDownMenu();
-    await modules.renderLists.renderActiveLoans();
-    await modules.inventoryStats.renderSummary();
+    await searchItems.dropDownMenu();
+    await renderLists.renderActiveLoans();
+    await inventoryStats.renderSummary();
     const showChartsBtn = document.getElementById("show-charts");
     const hideChartsBtn = document.getElementById("hide-charts");
-    const updateList = debounce(modules.renderLists.renderEquipmentList, 500);
-    await updateList();
+    const updateList = debounce(renderLists.renderEquipmentList, 500);
+    updateList();
     selectedFilter.addEventListener("change", () => {
         updateList();
 
@@ -33,8 +33,8 @@ async function start() {
     searchedItem.addEventListener("input", () => {
         updateList();
     })
-    showChartsBtn.addEventListener("click", () => {modules.chartsHandler.displayCharts(showChartsBtn, hideChartsBtn) });
-    hideChartsBtn.addEventListener("click", () => {modules.chartsHandler.hideCharts(showChartsBtn, hideChartsBtn) });
+    showChartsBtn.addEventListener("click", () => {chartsHandler.displayCharts(showChartsBtn, hideChartsBtn)});
+    hideChartsBtn.addEventListener("click", () => {chartsHandler.hideCharts(showChartsBtn, hideChartsBtn)});
 
 
 

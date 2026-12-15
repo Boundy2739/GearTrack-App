@@ -1,7 +1,12 @@
-import {inputValidation} from './paths.js';
-import { dataService } from './paths.js';
-import {renderLists} from './paths.js';
-import {inventoryStats} from './paths.js'
+import {inputValidation,inventoryStats,dataService,renderLists} from './paths.js';
+
+
+/**
+ * 
+ * @param {string} itemId -  The ID of the equipment associated with the clicked checkout button.
+ * @param {HTMLElement} modalForm - It is the popup form that appears when a checkout button is clicked
+ * 
+ */
 function openBorrowForm(itemId) {
     /*This clears any error message caused by the user trying to submit the form with input field or incorrect data*/
     inputValidation.removeFormErrorMsg();
@@ -33,11 +38,21 @@ function openBorrowForm(itemId) {
 
 
 }
+/**
+ * Closes the popup form when button is clicked
+ */
 function closeBorrowForm(form) {
     document.getElementById("loan-popup-form").reset()
     form.id = 'modal-form';
     inputValidation.removeFormErrorMsg();
 }
+/**
+ * @typedef {Object} formData
+ * @property {string} equipmentId - Equipment ID.
+ * @property {string} borrowerName - Borrower's full name.
+ * @property {string} borrowerEmail - Borrower's email address.
+ * @property {string} dueDate - Requested return date.
+ */
 function getLoanFormData(itemId) {
     const formData =
     {

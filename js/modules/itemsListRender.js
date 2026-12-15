@@ -1,8 +1,13 @@
 import  {dataService}   from './dataService.js';
-import {searchItems} from './paths.js';
-import {loanForm} from './paths.js';
-import { removeLoan } from './paths.js';
+import {searchItems,loanForm, removeLoan } from './paths.js';
 
+
+/**
+ * The function renders the equipment list based on the current searched term and selected category
+ * Fetches equipment data from the data service and updates the equipment list container.
+ * @async
+ * @returns {Promise<void>} Resolves when the equipment list has been rendered. 
+ */
 async function renderEquipmentList() {
     const itemName = document.getElementById("search-bar").value.toLocaleLowerCase()
     const selectedFilter = document.getElementById("equipment-filter").value.toLocaleLowerCase()
@@ -31,7 +36,9 @@ async function renderEquipmentList() {
 
 /**
  * Render the list of active loans into the page.
- * It also looks up the equipment name for each loan.
+ * Highlights all the overdue loans in red
+ * 
+ * @async
  */
 async function renderActiveLoans() {
     const container = document.getElementById('active-loans-list');
@@ -69,7 +76,16 @@ async function renderActiveLoans() {
 
     })
 }
-
+/**
+ * This creates a sanitised equipment card 
+ * 
+ * @param {Object} item - Equipment object containing the item's details.
+ * @param {string} item.id - Unique equipment ID.
+ * @param {string} item.name - Equipment name.
+ * @param {string} item.category - Equipment category.
+ * @param {string} item.status - Current equipment availability status.
+ * @returns {HTMLLIElement} The generated equipment list item.
+ */
 function sanitisedEquipmentCard(item) {
     const listItem = document.createElement("li");
     listItem.className = `equipment-card status-${item.status}`;
@@ -91,16 +107,6 @@ function sanitisedEquipmentCard(item) {
     statusP.append("Status: ");
     statusP.append(itemStatus);
 
-
-    /*container.innerHTML = filteredItems.map(item => `
-    <li class="equipment-card status-${item.status}">
-        <h3>${item.name}</h3>
-        <span class="badge">${item.category}</span>
-        <p>Status: <strong>${item.status}</strong></p>
-        ${item.status === 'available' ? `<button class="borrow-btn" id="${item.id}">Checkout</button>` : ''}
-        
-        
-    </li>`*/
     listItem.appendChild(equipmentHeading);
     listItem.appendChild(category);
     listItem.appendChild(statusP)
@@ -110,22 +116,21 @@ function sanitisedEquipmentCard(item) {
     return listItem;
 }
 /**
- * Creates a card for each loan with sanitised content, by using textConten
- * A container is creaetd with the class name loan-card
- * A h4 element is created which will be used to display the name and the email of the borrower
- * A paragrph element is created to display the return date
- * The button is for marking the item as returned
+ * Creates a card for each loan with sanitised content, by using textContent and document.createElement
+ * 
+ * @param {Object} item - Equipment object containing the item's details.
+ * @param {string} item.name - Equipment name.
+ * @param {Object} loan - Loan object containeg details about the loan
+ * @param {string} loan.id - Unique id of the loan
+ * @param {string} loan.borrowerEmail - The borrower's email
+ * @param {string} loan.borrowerName - The borrower's name
+ * @param {string} loan.dueDate- The return date for the loan
  */
 function sanitisedBorrowerCard(item, loan) {
 
     const card = document.createElement("li");
     card.className = "loan-card";
     const loanHeading = document.createElement("h3");
-
-    /*const returnBtn = document.createElement("button");
-    returnBtn.className = "return-btn";
-    returnBtn.id = loan.id;
-    returnBtn.textContent = "Return";*/
 
     const checkBox = document.createElement("input");
     const checkBoxLabel = document.createElement("label");
@@ -170,6 +175,10 @@ function loanBorrowerDetails(container, details) {
 
 
 }
+/**
+ * This highlights the overdue loans
+ * 
+ */
 function overdueWarning() {
     const loanCards = document.querySelectorAll(".loan-card");
     const currentDate = new Date();
