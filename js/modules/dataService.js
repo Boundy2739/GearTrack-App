@@ -186,7 +186,7 @@ export const dataService = {
             let total, loaned;
             total = items.filter(i => i.category == category).length;
             loaned = items.filter(i => i.status == "loaned" && i.category == category).length;
-            stats["available" + category] = total;
+            stats["available" + category] = total - loaned;
             stats["loaned" + category] = loaned;
 
         })

@@ -4,7 +4,6 @@ async function renderSummary() {
 
     const stats = await dataService.getStats();
     const overdueCount = document.querySelectorAll(".loan-card.overdue").length;
-    console.log(overdueCount);
     createStatsContent(stats.totalItems, "total-items-count");
     createStatsContent(stats.loaned, "loan-items-count",);
     loanProgressBar(stats);

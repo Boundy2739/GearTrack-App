@@ -2,12 +2,15 @@
 - Status: Accepted
 - Date: 10/12/2026
 
-# Context
+## Context
 The webpage was lacking a feature that flags overdue loans, and a counter that shows the number of overdue loans. This missing feature could make it harder for a user to identify quickly loans that are past the expiration date. Adding a visual indicator would will help the user keep track of outstanding loans when managing the inventory
 
-# Decision
-To solve the issue a function that marks overdue loans was created. The function is called every time the loan list is rendered.  A query selector targeting the class name of the loan cards is passed into the function, and all matching elements are stored in a variable. A for loop is then used to iterate through each element. To compare the dates at each iteration first a variable that stores the current date on the device is created, then it’s compared with the date of the loan that is currently iterated, if the loan’s date is earlier than the current date, then a new class name is added to the loan. This new class will apply a new css style to differentiate the overdue loans from the ones still on time. 
-The overdue counter is created alongside other metrics at the top of the page. The function used creates a panel at top of the page with all the stats about the inventory, the overdue metrics in specific is rendered by first selecting all the elements with the overdue class using a query selector, the length of it is stored In a variable, which is then passed alongside the id of the overdue metric card into another function, which then select the correct element by the id given in the function and sets the textContent to the number of queries that was passed in the function.
+## Considered options
+1. Dom based due-date evaluation while the page renders: after a loan card is created with the info retrieved from the local storage, use the text content inside the element corresponding the due-date and compare it with device's date, and decide wether or not the loan card needs to be assigned the overdue class
+2. Date calculation before the page renders: calculate the date when retrievieng the loans from the local storage, filter out the overdue loans for further processing, render the list after the process is completed.
+3.Background interval that periodically checks the due date of the loans, while the page stays open.
+## Decision
+I chose the first option. It was chosen because it could be integrated in the loan rendering process without any additional refactoring in the **dataService** file. The third option would require implementing a mechanism that runs for the entire time while the page stays open, which would add unnecessary overhead for a small application. The approach chosen works by checking the textContent inside the DOM element that represents the due date of the loan, this date is then compared with the current date of device. If the current date is past the due-date, the loan will be assigned an .overdue class name, which applies the red background to identify it from the other loans. The overdue counter gets the value from the length of a query that selects all the elements with the overdue class. The overdue counter is updated by counting the number of DOM elements assigned the overdue class.
 # Conclusion
 Positive:
 -  The webpage now has a feature that marks overdue loans, which helps to distinguish them.
@@ -15,3 +18,4 @@ Positive:
 Negative:
 -  The overdue feature relies on the device’s clock, so the accuracy is entirely dependent on the system’s configuration.
 - The webpage is client-side only currently, the user can bypass the overdue restriction by just inspecting and manipulating the elements and the script.
+- The overdue features relies on DOM genereted elements, so if the structure of the loan cards are changed the logic that handles the overdue feature will also have to be refactored.
