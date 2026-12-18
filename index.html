@@ -18,24 +18,24 @@
     <main class="dashboard">
         <section class="analytics-panel">
             <h2>Inventory status</h2>
-            <div id="total-items">
+            <section id="total-items">
                 <h3>Total items in the inventory</h3>
                 <p id="total-items-count"></p>
-            </div>
+            </section>
             <section id="loaned-items">
                 <h3>Items currently loaned: <span id="loan-items-count"></span> </h3>
 
-                <div class="progress-container">
+                <section class="progress-container">
                     <progress id="loan-progress-bar"></progress>
                     <span id="percentage"></span>
-                </div>
+                </section>
 
 
             </section>
-            <div id="overdue-items">
+            <section id="overdue-items">
                 <h3>Overdue items</h3>
                 <p id="overdue-items-count"></p>
-            </div>
+            </section>
         </section>
         <section id="charts-section">
             <section class="accordion-buttons">
@@ -55,7 +55,7 @@
             </section>
         </section>
         <section class="equipment-panel">
-            <div class="fixed-search-bar">
+            <section class="fixed-search-bar">
                 <h2>Available Equipment</h2>
                 <section id="search-items-section">
                     <input type="text" id="search-bar" class="search-bar"
@@ -63,7 +63,7 @@
                     <select name="" id="equipment-filter">
                         <option value="">All</option>
                     </select>
-            </div>
+            </section>
             <ul id="equipment-list" class="item-list"></ul>
         </section>
 

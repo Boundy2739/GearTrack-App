@@ -141,31 +141,16 @@ export const dataService = {
         return newLoan;
     },
 
-    async deleteLoan(loanIds) {
+    async deleteLoan(loansToRemove) {
         let loans = await this.getLoans();
         
         const equipment = await this.getEquipment();
-        console.log("something")
-        console.log(loans);
-        const newLoans = loans.filter(loan => !loanIds.includes(loan.id))
-        console.log("Not selected")
-        console.log(newLoans);
-        const loansToRemove = loans.filter(loan => loanIds.includes(loan.id));
-        console.log("Selected")
-        console.log(loansToRemove);
+        const newLoans = loans.filter(loan => !loansToRemove.includes(loan.id))
+        const removedLoans = loans.filter(loan => loansToRemove.includes(loan.id));
         loans = newLoans;
         localStorage.setItem(STORAGE_KEYS.LOANS, JSON.stringify(loans));
-        /*const loanToRemove = loans.find(loan => loan.id === loanId);
-        
-        
-        const item = equipment.find(e => e.id === loanToRemove.equipmentId);
-        
-        if (item) {
-            item.status = 'available';
-            localStorage.setItem(STORAGE_KEYS.EQUIPMENT, JSON.stringify(equipment));
-        }*/
         let item;
-        loansToRemove.forEach(loan => {
+        removedLoans.forEach(loan => {
             item = equipment.find(e => e.id === loan.equipmentId)
             item.status = 'available';
             localStorage.setItem(STORAGE_KEYS.EQUIPMENT, JSON.stringify(equipment));
@@ -177,6 +162,7 @@ export const dataService = {
         const stats = {
             totalItems: items.length,
             loaned: items.filter(i => i.status == 'loaned').length
+            
 
         }
         let categories = new Set();
@@ -186,8 +172,8 @@ export const dataService = {
             let total, loaned;
             total = items.filter(i => i.category == category).length;
             loaned = items.filter(i => i.status == "loaned" && i.category == category).length;
-            stats["available" + category] = total - loaned;
-            stats["loaned" + category] = loaned;
+            stats["available" + category] = total - loaned; /*availableAccessories: 6*/
+            stats["loaned" + category] = loaned; /*loanedAccessories: 5*/
 
         })
         return stats;

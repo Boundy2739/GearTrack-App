@@ -1,4 +1,8 @@
 
+/**
+ * Creates an element that shows the display error
+ * @param {string} error - Error message that will be displayed on the form
+ */
 export function displayFormError(error) {
     removeFormErrorMsg();
     const errorDiv = document.createElement("div");
@@ -19,6 +23,9 @@ export function removeFormErrorMsg() {
         document.getElementById("form-error-div").remove()
     }
 }
+/**
+ * This ensures that input fields are all complete, and the correct type of data is submitted
+ */
 export function validateFormInputs(){
     let error;
     const fname = document.getElementById("fname")

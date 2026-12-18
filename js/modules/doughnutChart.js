@@ -35,7 +35,7 @@ const config = {
     
 };
 
-
+// Created separate configuration for each item category
 const accessoriesConfig = structuredClone(config);
 const laptopsConfig = structuredClone(config);
 const camerasConfig = structuredClone(config);

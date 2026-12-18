@@ -84,7 +84,7 @@ async function renderActiveLoans() {
  * @param {string} item.name - Equipment name.
  * @param {string} item.category - Equipment category.
  * @param {string} item.status - Current equipment availability status.
- * @returns {HTMLLIElement} The generated equipment list item.
+ * @returns {HTMLLIElement} The generated equipment card.
  */
 function sanitisedEquipmentCard(item) {
     const listItem = document.createElement("li");
@@ -117,7 +117,7 @@ function sanitisedEquipmentCard(item) {
 }
 /**
  * Creates a card for each loan with sanitised content, by using textContent and document.createElement
- * 
+ * Starts with a list ielement that acts container, then gradually creates the other elements and then append them to the list
  * @param {Object} item - Equipment object containing the item's details.
  * @param {string} item.name - Equipment name.
  * @param {Object} loan - Loan object containeg details about the loan
@@ -125,6 +125,7 @@ function sanitisedEquipmentCard(item) {
  * @param {string} loan.borrowerEmail - The borrower's email
  * @param {string} loan.borrowerName - The borrower's name
  * @param {string} loan.dueDate- The return date for the loan
+ * @returns {HTMLElement} The generated loan card
  */
 function sanitisedBorrowerCard(item, loan) {
 
@@ -177,7 +178,8 @@ function loanBorrowerDetails(container, details) {
 }
 /**
  * This highlights the overdue loans
- * 
+ * Takes the current date of the device and compares it with the date of the loan
+ * Adds new class name to overdue loans
  */
 function overdueWarning() {
     const loanCards = document.querySelectorAll(".loan-card");
@@ -185,6 +187,7 @@ function overdueWarning() {
 
     let loanDate = '';
     loanCards.forEach(loan => {
+        /*This takes the text content of the 3rd element in the loan card which is the due date*/
         loanDate = new Date(loan.children[2].textContent.split(':')[1].trim());
         if (loanDate < currentDate) {
             loan.classList.add("overdue")

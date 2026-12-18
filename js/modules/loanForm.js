@@ -57,7 +57,7 @@ function getLoanFormData(itemId) {
     const formData =
     {
         equipmentId: itemId,
-        borrowerName: document.getElementById('fname').value + document.getElementById('lname').value,
+        borrowerName: document.getElementById('fname').value + " " + document.getElementById('lname').value,
         borrowerEmail: document.getElementById('email-input').value,
         dueDate: document.getElementById('date-input').value,
 
