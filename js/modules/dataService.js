@@ -140,40 +140,58 @@ export const dataService = {
 
         return newLoan;
     },
-
+    /**
+     * The function deletes loan, updates the items status and save them to the local storage
+     * @async
+     * @param {string[]} loansToRemove - This contains the ids of the loan that are going to be deleted
+     * 
+     */
     async deleteLoan(loansToRemove) {
         let loans = await this.getLoans();
         
         const equipment = await this.getEquipment();
+        /*This filter out any loan that has the id included in the loanToRemove array
+        the remaining loans will be saved to the local storage*/
         const newLoans = loans.filter(loan => !loansToRemove.includes(loan.id))
+        //This filter out any loan id that is not in the loanToRemove array
         const removedLoans = loans.filter(loan => loansToRemove.includes(loan.id));
-        loans = newLoans;
-        localStorage.setItem(STORAGE_KEYS.LOANS, JSON.stringify(loans));
+        localStorage.setItem(STORAGE_KEYS.LOANS, JSON.stringify(newLoans));
         let item;
         removedLoans.forEach(loan => {
+            /*For each loan removed it checks the equipmentId of the current loan and compares it 
+            with id of the current item to find the correct item*/
             item = equipment.find(e => e.id === loan.equipmentId)
             item.status = 'available';
             localStorage.setItem(STORAGE_KEYS.EQUIPMENT, JSON.stringify(equipment));
         })
     },
-
+    /**
+     * This function retrieves the equipment list to calculate the stats and return them
+     * @async
+     * @returns {@Object} returns stats object
+     */
     async getStats() {
         const items = await this.getEquipment();
+        /*The stats object is initally created with the total items of any category and loaned item from any category
+        the specific category stats are added dynamically*/
         const stats = {
             totalItems: items.length,
             loaned: items.filter(i => i.status == 'loaned').length
             
 
         }
+        /* This will store the name of categories
+        Set is used to prevent from adding duplicate categories names from items that share the same category*/
         let categories = new Set();
         items.forEach(item => categories.add(item.category))
         categories = Array.from(categories);
+        /*This creates a new key value for each category and add it to the stats object */
         categories.forEach(category => {
             let total, loaned;
             total = items.filter(i => i.category == category).length;
             loaned = items.filter(i => i.status == "loaned" && i.category == category).length;
-            stats["available" + category] = total - loaned; /*availableAccessories: 6*/
-            stats["loaned" + category] = loaned; /*loanedAccessories: 5*/
+            stats["available" + category] = total - loaned; 
+            stats["loaned" + category] = loaned; 
 
         })
         return stats;
