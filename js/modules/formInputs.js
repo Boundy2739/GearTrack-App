@@ -41,10 +41,10 @@ export function validateFormInputs(){
         error = "invalid email"
     }
     
-    if (!dateRegex.test(date.value)) {
+    else if (!dateRegex.test(date.value)) {
         error =  "invalid date";
     }
-
+    
     if (!fname || !fname.value.trim()) {
         error = "Insert your name";
     }
@@ -54,6 +54,9 @@ export function validateFormInputs(){
     else if (!date || !date.value.trim()) {
         error = "Insert a date";
     }
+    /*else if (new Date(date.value) < new Date()) {
+        error =  "Can't insert past dates";
+    }*/
     else if (!email || !email.value.trim()) {
 
         error = "Insert your email";

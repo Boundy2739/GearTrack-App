@@ -1,4 +1,5 @@
 /* css/components.css - Component level styles */
+
 /*Search bar and category dropdown*/
 #search-items-section {
     margin-top: 25px;
@@ -56,7 +57,7 @@
 
 .equipment-card p {
     font-size: 0.875rem;
-    color: var(--text-muted);
+    color: black;
 }
 
 /* Badges */
@@ -106,7 +107,7 @@
 
 .loan-card p {
     font-size: 0.875rem;
-    color: var(--text-muted);
+    color: black;
     margin-bottom: 4px;
 }
 
